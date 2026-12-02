@@ -5,20 +5,23 @@ name: selfcheck
 on:
   push:
     branches: [master]
-    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under
-    # Proofs/ and has judged it already. A run for each such commit takes hosted machines that the
-    # judge of answers needs: the organisation runs a fixed number of jobs at once, and on a busy
-    # day the goals' own checks held most of them while answers waited. The scheduled run below
-    # judges those answers here.
+    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under Proofs/ and has
+    # judged it already; a run for each took the hosted machines that the judge needs. The run every six
+    # hours, below, judges them here.
     paths-ignore:
       - "Proofs/**"
   pull_request:
-  # By hand, from the Actions tab.
   workflow_dispatch:
-  # Once a day, for the answers that came in since: this workflow judges every answer again each
-  # time, so more often would cost more than it finds. Offset from the template's schedule.
+    inputs:
+      full:
+        description: "Judge every answer again, whatever earlier runs judged"
+        type: boolean
+        default: false
+  # Every six hours the answers that came in since are judged. Once a week every answer is judged again,
+  # whatever earlier runs judged. The times are made from the goal's name: no two goals start together.
   schedule:
-    - cron: "43 4 * * *"
+    - cron: "32 2/6 * * *"
+    - cron: "49 11 * * 3"
 
 permissions:
   contents: read
@@ -27,11 +30,19 @@ concurrency:
   group: selfcheck-${{ github.ref }}
   # A run in progress is not cancelled by a newer commit: on a goal that gets commits often, no run
   # would finish. GitHub keeps one run going and the newest one waiting.
+  # A run in progress is never cancelled. Each accepted answer is a commit, and when a newer commit
+  # cancelled the run before it, no run finished on a busy goal (seen on 2026-11-30). GitHub keeps
+  # one run going and the newest one waiting, so the newest commit is always checked in the end.
   cancel-in-progress: false
 
 jobs:
   selfcheck:
     runs-on: ubuntu-24.04
+    # The answers are judged in 4 parts side by side: a full pass over this goal takes hours in one job.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     # A ceiling, not a target. This job judges every accepted answer again, so it grows with the
     # goal: a live goal with 32 answers and 21 cuts, four of the answers near the size limit, took
     # 38 minutes, and at 20 the job was stopped before it could finish.
@@ -136,6 +147,8 @@ jobs:
         run: bash tools/build.sh
 
       - name: Build the research modules, which no registered file imports, and refuse an unproved one
+        # In one part only: it does not depend on which answers a part judges.
+        if: matrix.shard == 0
         # The step above builds only what the registered statements import. A proof kept under
         # TargetSums/Research/ is built here, in the same sandbox, so that what the README says of it
         # has been checked by this run. Lean accepts a proof with a gap and only warns, hence the last line.
@@ -149,8 +162,40 @@ jobs:
           bash tools/build.sh $mods 2>&1 | tee "$RUNNER_TEMP/research-build.log"
           if grep -n "sorry" "$RUNNER_TEMP/research-build.log"; then echo "a research module's proof has a gap"; exit 1; fi
 
+      - name: What earlier runs judged
+        # A list of answers that the judge accepted, each under a key made of the answer and of everything
+        # it could depend on. Kept outside the repository's directory, which the sandbox hides from a build.
+        id: state
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-
+            selfcheck-state-${{ github.base_ref }}-part${{ matrix.shard }}of4-
+
       - name: Judge every registered cut and any accepted answers
-        run: python3 tools/selfcheck.py
+        env:
+          # --all on the weekly run and when asked for by hand: then nothing is carried over.
+          SELFCHECK_ALL: ${{ ((github.event_name == 'schedule' && github.event.schedule == '49 11 * * 3') || inputs.full) && '--all' || '' }}
+        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/4
+
+
+      - name: Keep what was judged, for the next run
+        # Also when the judging failed or was stopped: what it had accepted until then is kept. Not when the
+        # run failed before the list was fetched: an empty list saved then would hide the one before it.
+        if: always() && steps.state.outcome == 'success'
+        run: |
+          test -f "$RUNNER_TEMP/selfcheck-state.json" || echo '{"accepted": {}}' > "$RUNNER_TEMP/selfcheck-state.json"
+
+      - name: Save the list
+        if: always() && steps.state.outcome == 'success'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Judge the four maintainer reference answers in a separate copy
+        # In one part only: it does not depend on which answers a part judges.
+        if: matrix.shard == 0
         run: python3 reference/check.py
