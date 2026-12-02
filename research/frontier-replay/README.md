@@ -24,6 +24,11 @@ Only the challenge has a hole, as required by the comparator. The research file 
 not in the ledger-owned `Proofs/` tree. The table below is a separate computational experiment;
 the Lean proof does not rely on it.
 
+Local verdict (2026-12-02, pinned Lean 4.36.0): all six comparator kernels accepted this exact
+152,758-byte solution, SHA-256 `c4f652bf015b08cc9fa30d9ba572a2d3ae408ed02a04f148fe9f7392d679dbe6`.
+The six are Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default.
+This is a **local** verdict, not a hosted ledger entry.
+
 ## How short is a forcing prefix?
 
 For each target `n`, `prefixes.tsv` gives the first `m` for which the prefix 1 through `m` has no
