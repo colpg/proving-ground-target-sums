@@ -37,6 +37,12 @@ use: more colours never hurt (`weaken`), a target that cannot be avoided makes i
 (`forced_multiple`), two checkers for a colouring (`certify`, `certifyBits`), the theorem for two colours
 (`two_forced`), and a reduction of the open question to primes and 131 composites (`frontier_reduction`).
 
+One limit on searching for a proof of `after47`: **no fixed number of selected integers can witness the obstruction
+for arbitrarily large primes**. If you select `m` integers strictly between zero and a prime `p > (m+1)^m`, there
+is a red/blue colouring of the selected integers with no one-colour subset summing to `p`. This does not colour
+the whole interval, bound the size of an individual subset in a proof, or settle the open problem.
+[Proof, explanation and replay command](research/sparse-support.md).
+
 ## What is known, and what is ours
 
 - **The function and its growth: known.** f(n) goes back to Erdős and is problem 360 on the site of Erdős's
