@@ -1,0 +1,4 @@
+id = "exact101_by_bounds"
+parent = "exact101"
+children = ["upper101", "lower101"]
+theorem = "TargetSums.exact101_by_bounds"

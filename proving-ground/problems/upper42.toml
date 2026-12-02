@@ -1,0 +1,13 @@
+id = "upper42"
+kind = "settle"
+theorem = "TargetSums.upper42"
+statement = "TargetSums.upper42.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A concrete partition is known locally. Formalize and verify a witness; this is not a novelty claim."
+[source]
+id = "OEIS A400065: pre-existing finite table, independently recomputed; this problem formalizes the corresponding value or one of its bounds."
+address = "https://oeis.org/A400065"
+in_words = "Four colours can avoid a monochromatic subset of distinct integers summing to 42."

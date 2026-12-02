@@ -1,0 +1,4 @@
+id = "exact42_by_bounds"
+parent = "exact42"
+children = ["upper42", "lower42"]
+theorem = "TargetSums.exact42_by_bounds"

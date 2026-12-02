@@ -1,0 +1,13 @@
+id = "lower42"
+kind = "settle"
+theorem = "TargetSums.lower42"
+statement = "TargetSums.lower42.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "The separate target-42 calculation has a checked, trimmed LRAT certificate of 1,033,123 bytes. The answer limit is 256 KiB (262,144 bytes): this certificate cannot be included verbatim in one answer. Prove the bound directly, use a smaller Lean-checkable certificate, or propose a cut with independently checkable cases. A SAT certificate alone does not prove in Lean that the encoding matches the problem."
+[source]
+id = "OEIS A400065: pre-existing finite table, independently recomputed; this problem formalizes the corresponding value or one of its bounds."
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring of 1 through 41 has a one-colour subset summing to 42."

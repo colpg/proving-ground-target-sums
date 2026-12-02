@@ -1,0 +1,13 @@
+id = "exact101"
+kind = "settle"
+theorem = "TargetSums.exact101"
+statement = "TargetSums.exact101.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Four colours suffice and three do not. This is beyond the A400065 table consulted on 2 December 2026, not a claim of historical priority."
+[source]
+id = "Independent finite computation by Dexagon for the Alon-Erdos function; A400065 is context."
+address = "https://oeis.org/A400065"
+in_words = "Four colours suffice and three do not."

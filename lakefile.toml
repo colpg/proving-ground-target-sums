@@ -1,0 +1,13 @@
+name = "target_sums"
+defaultTargets = ["TargetSums"]
+[[lean_lib]]
+name = "TargetSums"
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

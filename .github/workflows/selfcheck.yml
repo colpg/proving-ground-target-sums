@@ -1,0 +1,142 @@
+# Builds the target-sums goal and judges its cuts and accepted answers in the sandbox.
+# Nothing here holds a secret, and the token can only read this repository.
+name: selfcheck
+
+on:
+  push:
+    branches: [master]
+    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under
+    # Proofs/ and has judged it already. A run for each such commit takes hosted machines that the
+    # judge of answers needs: the organisation runs a fixed number of jobs at once, and on a busy
+    # day the goals' own checks held most of them while answers waited. The scheduled run below
+    # judges those answers here.
+    paths-ignore:
+      - "Proofs/**"
+  pull_request:
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+  # Once a day, for the answers that came in since: this workflow judges every answer again each
+  # time, so more often would cost more than it finds. Offset from the template's schedule.
+  schedule:
+    - cron: "43 4 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selfcheck-${{ github.ref }}
+  # A run in progress is not cancelled by a newer commit: on a goal that gets commits often, no run
+  # would finish. GitHub keeps one run going and the newest one waiting.
+  cancel-in-progress: false
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-24.04
+    # A ceiling, not a target. This job judges every accepted answer again, so it grows with the
+    # goal: a live goal with 32 answers and 21 cuts, four of the answers near the size limit, took
+    # 38 minutes, and at 20 the job was stopped before it could finish.
+    timeout-minutes: 180
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the judge's sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          # The machine lists package sources that have nothing to do with us, and one of them failing must not fail this.
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          # The narrow fix is a profile for this one executable. The broad one is a system setting.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Check that the build's sandbox is in force
+        run: bash tools/build.sh --check-sandbox
+
+      - name: Check that the build script finds Lean when it is called from another directory
+        # With elan, `lean` is a small program that picks the release from the directory it is run
+        # in, and outside a directory that pins one it has only its default, or none. This machine
+        # has Lean installed directly, so a stand-in does what elan does where it matters here: it
+        # knows a release only inside a directory that holds a lean-toolchain file.
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shim"
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'if [ -f lean-toolchain ]; then exec /opt/lean/bin/lean "$@"; fi' \
+            'echo "error: no default toolchain configured" >&2' \
+            'exit 1' > "$RUNNER_TEMP/shim/lean"
+          chmod +x "$RUNNER_TEMP/shim/lean"
+          cd /
+          PATH="$RUNNER_TEMP/shim:$PATH" bash "$GITHUB_WORKSPACE/tools/build.sh" --check-sandbox
+
+      - name: Check that the build script names a bubblewrap that is too old
+        # The sandbox is given --clearenv, which bubblewrap has had since its release 0.5.0. An older
+        # one stops with "Unknown option --clearenv". This stand-in is such a one: its help does
+        # not list the option, and it refuses anything else as the old program does.
+        run: |
+          # The script is expected to fail here, and its exit code is what this step reads.
+          set +e
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/old"
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'if [ "${1:-}" = "--help" ]; then echo "usage: bwrap [OPTIONS...] [--] COMMAND [ARGS...]"; echo "    --unshare-all  Unshare every namespace"; exit 0; fi' \
+            'echo "bwrap: Unknown option --clearenv" >&2' \
+            'exit 1' > "$RUNNER_TEMP/old/bwrap"
+          chmod +x "$RUNNER_TEMP/old/bwrap"
+          out="$(PATH="$RUNNER_TEMP/old:$PATH" bash tools/build.sh --check-sandbox 2>&1)"; code=$?
+          echo "$out"
+          if [ "$code" != 2 ] || ! echo "$out" | grep -q "too old"; then
+            echo "a bubblewrap without --clearenv must be named as the cause, with exit code 2; this was exit code $code"; exit 1
+          fi
+
+      - name: Accept a supported bubblewrap even when its help exceeds a pipe buffer
+        run: |
+          set -euo pipefail
+          shim="$(mktemp -d)"
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'if [ "${1:-}" = "--help" ]; then echo --clearenv; seq 1 65000; exit; fi' \
+            'exec /usr/bin/bwrap "$@"' > "$shim/bwrap"
+          chmod +x "$shim/bwrap"
+          PATH="$shim:$PATH" bash tools/build.sh --check-sandbox
+
+      - name: Check that a closing proof can be written where Proofs/ is not there yet
+        # A goal ships with no Proofs/ directory: only the Proving Ground app commits there, and it
+        # makes the directory with the first accepted answer. The tool must not need it.
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cp -r tools proving-ground "$work/"
+          cd "$work"
+          python3 tools/make_challenges.py --closing exact101_by_bounds
+          test -s Proofs/exact101.lean
+
+      - name: Build the goal inside the sandbox
+        # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
+        run: bash tools/build.sh
+
+      - name: Judge every registered cut and any accepted answers
+        run: python3 tools/selfcheck.py
+
+      - name: Judge the four maintainer reference answers in a separate copy
+        run: python3 reference-answers/check.py

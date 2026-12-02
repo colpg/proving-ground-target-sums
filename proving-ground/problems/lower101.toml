@@ -1,0 +1,13 @@
+id = "lower101"
+kind = "settle"
+theorem = "TargetSums.lower101"
+statement = "TargetSums.lower101.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "The checked, trimmed LRAT certificate for 101 is 16,910,991 bytes; one answer is limited to 256 KiB (262,144 bytes). It cannot be included verbatim in one answer. Give a direct proof, develop a smaller certificate with a Lean proof of its encoding, or propose a cut into cases that fit and together imply the bound."
+[source]
+id = "Independent finite computation by Dexagon for the Alon-Erdos function; A400065 is context."
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring has a monochromatic subset of distinct entries summing to 101."

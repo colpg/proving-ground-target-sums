@@ -1,0 +1,14 @@
+id = "after47"
+kind = "settle"
+theorem = "TargetSums.after47"
+statement = "TargetSums.after47.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Settle in either direction. An explicit avoiding colouring at any single target above 47 suffices for a refutation. Finite checks or asymptotic estimates with no effective cutoff do not prove the universal statement. A question suggested by finite experiments, not attributed as a conjecture to the original questioner; historical novelty is not established."
+[source]
+id = "Dexagon finite scouting and original question MO 386588 (context, not a source of the exact three-colour claim)"
+address = "https://mathoverflow.net/questions/386588/ramsey-numbers-for-integers"
+open_checked = 2026-12-02
+in_words = "For every integer n at least 48, every three-colouring of the positive integers less than n has a monochromatic subset of distinct elements summing to n."

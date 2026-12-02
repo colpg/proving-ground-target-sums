@@ -1,0 +1,13 @@
+id = "exact42"
+kind = "settle"
+theorem = "TargetSums.exact42"
+statement = "TargetSums.exact42.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Finite exact value; the supplied cut separates the witness from impossibility with three colours."
+[source]
+id = "OEIS A400065: pre-existing finite table, independently recomputed; this problem formalizes the corresponding value or one of its bounds."
+address = "https://oeis.org/A400065"
+in_words = "The least number of colours needed to avoid the target 42 is four."
