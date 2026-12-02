@@ -66,6 +66,10 @@ First, no colour may form `n` using only those numbers. Second, for each **posit
 Then colour each remaining legal number `x` by a colour missing its complement `n-x`. A subset
 summing to `n` cannot contain two distinct numbers from the upper half. For even `n` the midpoint
 is coloured in this extension; it is not part of the initial colouring.
+For example, with target 10, colour 1 and 4 red, and 2 and 3 blue. No positive
+sum below 5 is available in both colours, but **5** is: red has 1+4 and blue has 2+3.
+Whichever colour the midpoint 5 gets, that pair plus 5 makes 10. This particular
+prefix cannot extend; it does not say that every colouring of the prefix fails.
 
 ## What is known, and what is ours
 
