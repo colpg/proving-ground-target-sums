@@ -49,7 +49,9 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 command -v bwrap > /dev/null || { echo "bubblewrap (bwrap) is not installed. Do not fall back to a bare lake build for answers you did not write."; exit 2; }
 # The sandbox below is given --clearenv, which bubblewrap has had since its release 0.5.0. An older
 # one stops with "Unknown option --clearenv", which says nothing of the cause. So look first.
-bwrap --help 2>&1 | grep -q -- "--clearenv" || { echo "this bubblewrap is too old for the sandbox: it has no option --clearenv, which came with release 0.5.0. Use a newer one, or work inside a container. Do not fall back to a bare lake build for answers you did not write."; exit 2; }
+# Drain the help output: with pipefail, grep -q may close early and turn a
+# successful match into a SIGPIPE failure in bwrap.
+bwrap --help 2>&1 | grep -F -- "--clearenv" >/dev/null || { echo "this bubblewrap is too old for the sandbox: it has no option --clearenv, which came with release 0.5.0. Use a newer one, or work inside a container. Do not fall back to a bare lake build for answers you did not write."; exit 2; }
 # Asked from the goal's own directory: with elan, `lean` picks its release from the directory it is
 # run in, and this script may be called from anywhere.
 lean="$(cd "$root" && lean --print-prefix)"

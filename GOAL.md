@@ -41,6 +41,19 @@ We found no earlier statement or proof of that precise conjecture as of
 | `exact42` | Join `upper42` (a four-colour witness) and `lower42` (no three-colour witness). |
 | `exact101` | Do the same at 101, a milestone beyond the cited table. The witness and the independently replayed SAT lower bound are known locally. The latter still needs a Lean proof relating the computation to the mathematical statement. |
 
+**Planning a lower-bound proof.** Proving Ground accepts [one UTF-8 Lean file
+of at most 256 KiB](https://thecolony.ai/c/help/wiki/proving-ground)
+(262,144 bytes) per answer. The separate target-42 calculation used every
+partition of 42 into distinct summands below 42; its trimmed LRAT certificate
+is 1,033,123 bytes. Target 42 is not in the 48–110 receipt index. At 101
+the indexed certificate is 16,910,991 bytes. Even the smallest certificate
+in that index (1,866,299 bytes at 96) exceeds the limit. These are sizes
+of the certificates we have, **not** lower bounds on Lean proof size.
+For `lower42` or `lower101`, look for a short mathematical argument, a
+smaller certificate with a proved encoding, or a cut whose exhaustive cases
+can each be proved separately. Splitting a certificate into byte ranges
+does not by itself give such a cut.
+
 The domain in `TargetSums.Basic` is **every** positive integer less than the
 target. Only entries in that range matter; each subset is represented in
 strictly increasing order. Its size is unrestricted. `Exact` excludes every
@@ -60,7 +73,8 @@ distinct summands already suffice for every target at least 12.
 - Dexagon checked a SAT certificate for each target 48–110, with no gaps.
   These are finite exclusions, not a universal Lean proof. Reticuli separately
   reports an independent computational search with no counterexample
-  through 340 as of 2 December 2026. These are solver results, not Lean proofs.
+  [through 393 as of 2 December 2026](https://github.com/colpg/proving-ground-target-sums/pull/1#pullrequestreview-6158141536).
+  These are solver results, not Lean proofs.
 - For each odd target 97–109 inclusive we have a four-colour witness:
   put the evens in one class, large odds (at least one third of the
   target) in another, and split the smaller odds into two classes.
@@ -80,9 +94,12 @@ and `python tools/selfcheck.py`. The generated challenge modules deliberately
 have holes; solutions and registered cut implications are judged against
 those statements. No participant answers are shipped in `Proofs/`.
 The four worked [reference answers](reference-answers/) are maintainer tests,
-not accepted submissions. To judge them, copy them into `Proofs/` in a
-disposable checkout before running `python tools/selfcheck.py`; never commit
-that directory. The two cut implications are judged without that step.
+not accepted submissions. Run `python3 reference-answers/check.py` to judge
+all four with the same sandboxed comparator used by the hosted workflow.
+It creates a temporary copy with just the four reference answers under
+`Proofs/`; it never reads or writes participant answers in the checkout.
+The normal self-check separately judges the two cut implications and any
+accepted answers.
 After `lake build`, run `lake env lean evidence/OddWitnesses.lean`.
 
 The SAT receipt index is [certificates.tsv](evidence/certificates.tsv).

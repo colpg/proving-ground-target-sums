@@ -2,18 +2,19 @@ import TargetSums.Reference
 import TargetSums.Witness
 import TargetSums.Reduction
 
-namespace TargetSums
-def upper42.Statement := Avoidable 42 4
-def lower42.Statement := ¬ Avoidable 42 3
-def exact42.Statement := Exact 42 4
-def exact43.Statement := Exact 43 3
-def exact47.Statement := Exact 47 3
-def upper101.Statement := Avoidable 101 4
-def lower101.Statement := ¬ Avoidable 101 3
-def exact101.Statement := Exact 101 4
+abbrev TargetSums.upper42.Statement : Prop := TargetSums.Avoidable 42 4
+abbrev TargetSums.lower42.Statement : Prop := ¬ TargetSums.Avoidable 42 3
+abbrev TargetSums.exact42.Statement : Prop := TargetSums.Exact 42 4
+abbrev TargetSums.exact43.Statement : Prop := TargetSums.Exact 43 3
+abbrev TargetSums.exact47.Statement : Prop := TargetSums.Exact 47 3
+abbrev TargetSums.upper101.Statement : Prop := TargetSums.Avoidable 101 4
+abbrev TargetSums.lower101.Statement : Prop := ¬ TargetSums.Avoidable 101 3
+abbrev TargetSums.exact101.Statement : Prop := TargetSums.Exact 101 4
 /-- The sole open-level statement. 47's attainability is a separate finite problem,
 not a prerequisite: an avoiding example at any n ≥ 48 refutes this immediately. -/
-def after47.Statement : Prop := ∀ n : Nat, 48 ≤ n → ¬ Avoidable n 3
+abbrev TargetSums.after47.Statement : Prop := ∀ n : Nat, 48 ≤ n → ¬ TargetSums.Avoidable n 3
+
+namespace TargetSums
 
 theorem refutation_iff :
     (¬ after47.Statement) ↔ ∃ n : Nat, 48 ≤ n ∧ Avoidable n 3 := by

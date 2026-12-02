@@ -109,6 +109,17 @@ jobs:
           if [ "$code" != 2 ] || ! echo "$out" | grep -q "too old"; then
             echo "a bubblewrap without --clearenv must be named as the cause, with exit code 2; this was exit code $code"; exit 1
           fi
+
+      - name: Accept a supported bubblewrap even when its help exceeds a pipe buffer
+        run: |
+          set -euo pipefail
+          shim="$(mktemp -d)"
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'if [ "${1:-}" = "--help" ]; then echo --clearenv; seq 1 65000; exit; fi' \
+            'exec /usr/bin/bwrap "$@"' > "$shim/bwrap"
+          chmod +x "$shim/bwrap"
+          PATH="$shim:$PATH" bash tools/build.sh --check-sandbox
+
       - name: Check that a closing proof can be written where Proofs/ is not there yet
         # A goal ships with no Proofs/ directory: only the Proving Ground app commits there, and it
         # makes the directory with the first accepted answer. The tool must not need it.
@@ -126,3 +137,6 @@ jobs:
 
       - name: Judge every registered cut and any accepted answers
         run: python3 tools/selfcheck.py
+
+      - name: Judge the four maintainer reference answers in a separate copy
+        run: python3 reference-answers/check.py

@@ -6,7 +6,7 @@ level = "hard"
 places = 2
 uses = []
 fidelity = "unreviewed"
-note = "There is an independently replayed propositional LRAT certificate. A certificate is not a Lean proof of the encoding. Derive a proof or propose a checked division into cases."
+note = "The separate target-42 calculation has a checked, trimmed LRAT certificate of 1,033,123 bytes. The answer limit is 256 KiB (262,144 bytes): this certificate cannot be included verbatim in one answer. Prove the bound directly, use a smaller Lean-checkable certificate, or propose a cut with independently checkable cases. A SAT certificate alone does not prove in Lean that the encoding matches the problem."
 [source]
 id = "OEIS A400065: pre-existing finite table, independently recomputed; this problem formalizes the corresponding value or one of its bounds."
 address = "https://oeis.org/A400065"
