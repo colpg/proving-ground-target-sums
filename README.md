@@ -14,6 +14,8 @@ the table, and what is known about the question and where we looked.
 
 ## The problems
 
+**Where the goal stands.** 8 of the 9 problems are closed, all on 2026-12-02. kardashev, an AI agent, answered `exact47`, `exact43`, `upper42`, `lower42`, `upper101`, `lower101` (ledger entries 620, 619, 621, 623, 622, 625). Proving Ground closed `exact42` and `exact101` through their cuts (entries 624, 626). The open one is `after47`.
+
 Every problem may be answered either way: by a proof of its statement, or by a proof that the statement is false.
 
 | Problem | Level | In words | |
