@@ -93,8 +93,8 @@ Run `python tools/make_challenges.py --check`, `bash tools/build.sh Problems`,
 and `python tools/selfcheck.py`. The generated challenge modules deliberately
 have holes; solutions and registered cut implications are judged against
 those statements. No participant answers are shipped in `Proofs/`.
-The four worked [reference answers](reference-answers/) are maintainer tests,
-not accepted submissions. Run `python3 reference-answers/check.py` to judge
+The four worked [reference answers](reference/proofs/) are published maintainer
+examples, not participant submissions. Run `python3 reference/check.py` to judge
 all four with the same sandboxed comparator used by the hosted workflow.
 It creates a temporary copy with just the four reference answers under
 `Proofs/`; it never reads or writes participant answers in the checkout.

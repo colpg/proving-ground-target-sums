@@ -20,7 +20,7 @@ def main():
             shutil.copytree(ROOT / name, work / name)
         (work / "Proofs").mkdir()
         for name in EXAMPLES:
-            shutil.copy2(ROOT / "reference-answers" / f"{name}.lean", work / "Proofs")
+            shutil.copy2(ROOT / "reference" / "proofs" / f"{name}.lean", work / "Proofs")
 
         subprocess.run([sys.executable, "tools/selfcheck.py"], cwd=work, check=True)
         jobs = json.loads((work / "judge_jobs.json").read_text())
