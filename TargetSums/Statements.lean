@@ -26,3 +26,11 @@ theorem refutation_iff :
   · rintro ⟨n,hn,a⟩ h
     exact h n hn a
 end TargetSums
+
+abbrev TargetSums.band_48_55.Statement : Prop :=
+  ∀ n : Nat, 48 ≤ n → n ≤ 55 → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.frontier_primes_56.Statement : Prop :=
+  ∀ p : Nat, 56 ≤ p → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+abbrev TargetSums.frontier_composites_56.Statement : Prop :=
+  ∀ n : Nat, 56 ≤ n → n ≤ 2209 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3

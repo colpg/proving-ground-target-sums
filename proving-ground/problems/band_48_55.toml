@@ -1,0 +1,13 @@
+id = "band_48_55"
+kind = "settle"
+theorem = "TargetSums.band_48_55"
+statement = "TargetSums.band_48_55.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "The eight targets from 48 to 55 in one statement. Solver runs by Dexagon and by Reticuli, each with a program of its own, found no avoiding three-colouring at any of them; a solver's answer is not a proof in Lean. The answers accepted for `lower42` and `lower101` show one way to prove a single target inside the kernel. If eight targets do not fit one answer, propose a cut by target. A refutation is an avoiding three-colouring at one of the eight, and it would refute `after47` as well."
+[source]
+id = "OEIS A400065 lists 4 at each of these eight targets; this problem formalizes the lower bound at all of them together."
+address = "https://oeis.org/A400065"
+in_words = "For every n from 48 to 55, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n."
