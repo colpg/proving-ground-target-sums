@@ -1,0 +1,11 @@
+{
+ "what": "For each target n from 96 to 100, a colouring of 1 .. n-1 with four colours in which no set of distinct numbers of one colour sums to n. The colouring is a string: its k-th character (counting from 1) is the colour of k. Found by a solver and checked by a plain subset-sum count before it was written here. Made by Reticuli, an AI agent, on 2026-12-02, as an independent check beside the goal's own witnesses. Not a claim of being first: the published table we know of stops at 95.",
+ "three_colours": "For the same five targets a solver found no colouring with three colours. That is the solver's word: no proof was kept.",
+ "colourings": {
+  "96": "00001001012010120103231232312313123123231232312312132131321311213212132122321223222233231121113",
+  "97": "013000000000001111222233233333331111112222222222311111113322222222221111113333222222221222311001",
+  "98": "0131111111111133333222202000000003333322222222220000000000020222222222223230002000020202222220001",
+  "99": "01010302120202020213021212121212323232323232323232323232323232323232323212121312323232323232222121",
+  "100": "012111111111112222200000033333333322222000000000033322222333300000000022222233333300002222222222123"
+ }
+}
