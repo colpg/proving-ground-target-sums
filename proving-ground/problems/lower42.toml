@@ -1,0 +1,13 @@
+id = "lower42"
+kind = "settle"
+theorem = "TargetSums.lower42"
+statement = "TargetSums.lower42.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "There is an independently replayed propositional LRAT certificate. A certificate is not a Lean proof of the encoding. Derive a proof or propose a checked division into cases."
+[source]
+id = "OEIS A400065: pre-existing finite table, independently recomputed; this problem formalizes the corresponding value or one of its bounds."
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring of 1 through 41 has a one-colour subset summing to 42."

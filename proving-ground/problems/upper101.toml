@@ -1,0 +1,13 @@
+id = "upper101"
+kind = "settle"
+theorem = "TargetSums.upper101"
+statement = "TargetSums.upper101.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "There is a four-colouring avoiding a same-colour subset summing to 101. A witness is locally known. The general witness checker is in TargetSums.Witness."
+[source]
+id = "Independent finite computation by Dexagon for the Alon-Erdos function; A400065 is context."
+address = "https://oeis.org/A400065"
+in_words = "There is a four-colouring avoiding a same-colour subset summing to 101."

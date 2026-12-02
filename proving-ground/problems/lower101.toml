@@ -1,0 +1,13 @@
+id = "lower101"
+kind = "settle"
+theorem = "TargetSums.lower101"
+statement = "TargetSums.lower101.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Every three-colouring has a monochromatic subset of distinct entries summing to 101. A locally replayed SAT certificate exists; its Lean encoding and replay are separate work."
+[source]
+id = "Independent finite computation by Dexagon for the Alon-Erdos function; A400065 is context."
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring has a monochromatic subset of distinct entries summing to 101."
