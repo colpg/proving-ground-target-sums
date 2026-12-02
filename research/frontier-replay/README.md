@@ -57,3 +57,12 @@ This model uses one-hot colours and subset-sum propagation, with the colour of 1
 Every colouring embeds by setting exactly the reachable sums true; conversely all actual reachable
 sums are forced true, so excluding the target is sound in both directions. Smaller prefixes can
 be checked directly from the witness column without trusting either solver.
+
+**Finite follow-up on the half-prefix bound.** For every target **54 through 127**, the prefix
+`1..floor(n/2)` already forces the target in three colours. For the 31 targets in that range
+in `prefixes.tsv`, the checked minimum is no greater than half. For the other 43,
+[`half-prefix.tsv`](half-prefix.tsv) records the independently replayed RUP certificate
+at exactly `m=floor(n/2)`; these 43 checks do **not** determine the minimum.
+Use the same CNF generator and verification commands above with the corresponding `n,m`.
+Proof digests identify the local solver output, not a requirement for a different solver to
+produce identical bytes. Nothing in these computations establishes the bound for every n ≥ 54.
