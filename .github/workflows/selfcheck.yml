@@ -135,6 +135,20 @@ jobs:
         # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
         run: bash tools/build.sh
 
+      - name: Build the research modules, which no registered file imports, and refuse an unproved one
+        # The step above builds only what the registered statements import. A proof kept under
+        # TargetSums/Research/ is built here, in the same sandbox, so that what the README says of it
+        # has been checked by this run. Lean accepts a proof with a gap and only warns, hence the last line.
+        run: |
+          set -euo pipefail
+          mods="$(find TargetSums/Research -name '*.lean' | sort | sed 's#\.lean$##; s#/#.#g')"
+          test -n "$mods" || { echo "no research module was found, so this step checked nothing"; exit 1; }
+          if grep -rnE '^[[:space:]]*(private[[:space:]]+)?(axiom|unsafe|opaque)\b|\bsorry\b|\badmit\b|native_decide|bv_decide|implemented_by|@\[extern' TargetSums/Research; then
+            echo "a research module holds an axiom, a gap, or evaluation outside the kernel"; exit 1
+          fi
+          bash tools/build.sh $mods 2>&1 | tee "$RUNNER_TEMP/research-build.log"
+          if grep -n "sorry" "$RUNNER_TEMP/research-build.log"; then echo "a research module's proof has a gap"; exit 1; fi
+
       - name: Judge every registered cut and any accepted answers
         run: python3 tools/selfcheck.py
 
