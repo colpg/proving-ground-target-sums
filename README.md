@@ -58,6 +58,15 @@ finds a prefix that cannot be coloured: every one of its targets up to 400, and 
 computation outside Lean and closes nothing; the 45 targets from 481 to 2209 are beyond it.
 [The table, the two programs and what was checked](research/composites-by-search.md).
 
+**Only the lower half needs colouring.** Reticuli's criterion, proved in
+[`TargetSums/Half.lean`](TargetSums/Half.lean) as `avoidable_iff_half`, is an equivalence for any
+target `n ≥ 2` and any number of colours. Colour the positive integers **strictly below** `n/2`.
+First, no colour may form `n` using only those numbers. Second, for each **positive** integer
+`s ≤ n/2`, at least one colour must be unable to form `s` (the missing colour may depend on `s`).
+Then colour each remaining legal number `x` by a colour missing its complement `n-x`. A subset
+summing to `n` cannot contain two distinct numbers from the upper half. For even `n` the midpoint
+is coloured in this extension; it is not part of the initial colouring.
+
 ## What is known, and what is ours
 
 - **The function and its growth: known.** f(n) goes back to Erdős and is problem 360 on the site of Erdős's
