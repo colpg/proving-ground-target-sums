@@ -139,4 +139,4 @@ jobs:
         run: python3 tools/selfcheck.py
 
       - name: Judge the four maintainer reference answers in a separate copy
-        run: python3 reference-answers/check.py
+        run: python3 reference/check.py
