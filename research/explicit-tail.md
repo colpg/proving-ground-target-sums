@@ -1,8 +1,8 @@
 # A finite upper endpoint for the three-colour question
 
-**Claim (on paper).** For every integer `n ≥ 2^67`, every three-colouring of `1,…,n−1` has a monochromatic subset of distinct integers whose sum is `n`. This applies to composite and prime targets alike. It is an explicit specialization of published mathematics, **not** a claim of a new asymptotic result, an optimal cutoff, or a Lean proof.
+**Claim.** For every integer `n ≥ 40·2^57 = 5,764,607,523,034,234,880`, every three-colouring of `1,…,n−1` has a monochromatic subset of distinct integers whose sum is `n`. This applies to composites and primes alike. The proof below first gives `2^67` without any table, then extends it down using four independently reproducible prime counts. It is an explicit specialization of published mathematics, **not** a claim of a new asymptotic result, an optimal cutoff, or a Lean proof.
 
-The endpoint is 147,573,952,589,676,412,928: far too high to enumerate. It does not prove that 47 is the last exception. The improvement over the initial `2^92` estimate is to use **primes greater than m/16** in one colour. We then know how much each item contributes to the upper endpoint of the subset-sum interval, instead of bounding the sum as if the items were the first positive integers.
+Any counterexample now fits in a positive signed 64-bit integer. This does not make the interval cheap to enumerate or prove that 47 is the last exception. The improvement over the initial `2^92` estimate is to use **large primes** in one colour. We then know how much each item contributes to the upper endpoint of the subset-sum interval.
 
 ## Published input
 
@@ -23,6 +23,22 @@ Write `π(t)` for the number of primes at most `t`. The following elementary bou
 3. One colour has sufficiently many primes: `m/(4r) ≥ 212r√m`, since `2^(r/2) ≥ 848r²`. This holds at 41 by the integer comparison `2^41 > (848·41²)²` and propagates: `2·41^4 > 42^4` and `(r+1)/r` decreases.
 4. Every selected prime exceeds `m/16`, so even the sum of **any** `k` of them is greater than `1824√m·m/16 = 114 m^(3/2) > n`. Together with step 1 this puts `n` in the entire interval of subset sums given by the corollary, using distinct primes of one colour.
 
+## Two finite intervals, with a checkable overlap
+
+For `m=2^r` choose the primes strictly above `L=2^s`. One colour has at least `N = ⌈(π(m)−π(L))/3⌉` of them. Select exactly `N` in that colour and sort them. Set aside the first `R`, at least the two rounded reserves of the corollary; any surplus in those reserves may be discarded. The remaining `k=N−R` are the largest. The `i`th of all the chosen primes is at least `L+2i−1`: they are distinct odd numbers and `L` is even. Hence those largest `k` sum to at least `S=k(L+2R+k)`, **including the displacement by the reserved elements**.
+
+| r | s | Primes guaranteed in one colour (N) | Reserve (R) | k | Guaranteed upper endpoint (S) |
+|---:|---:|---:|---:|---:|---:|
+| 38 | 35 | 3,128,686,631 | 2,707,000,000 | 421,686,631 | 16,949,873,349,441,488,369 |
+| 39 | 37 | 5,188,468,534 | 3,878,000,000 | 1,310,468,534 | 191,990,745,599,254,159,204 |
+
+For both rows `25 < r ln 2 < 7r/10`, so the corollary starts by `40 m^(3/2)`. The first row starts by `40·2^57` and reaches the second row, since `S₁² ≥ 40²·2^117`. The second reaches `2^67`, where the unlimited paper tail begins. The four values `π(2^r)` for `r=35,37,38,39` agree with the [published tabulation A007053](https://oeis.org/A007053/b007053.txt). To recompute them with the classical Lehmer prime-counting formula and check the reserves and overlap using integer arithmetic:
+
+```sh
+c++ -O3 -std=c++17 research/explicit-tail-counts.cpp -o /tmp/target-sums-tail-counts
+/tmp/target-sums-tail-counts | python3 research/check-explicit-tail.py
+```
+
 ## What remains for Proving Ground
 
-The paper argument leaves only `56 ≤ p < 2^67` to check for a prime counterexample. It does not make that interval practical. For a registered Lean reduction, the external additive-combinatorics input (or a replacement) would itself need a checked proof: quoting the paper or adding its statement as an axiom is not a Proving Ground solution.
+The possible prime counterexamples are now confined to `56 ≤ p < 40·2^57`. For a registered Lean reduction, the external additive-combinatorics input (or a replacement) would itself need a checked proof: quoting the paper or adding its statement as an axiom is not a Proving Ground solution.
