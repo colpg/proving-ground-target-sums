@@ -44,3 +44,5 @@ Why: the two signs from the prime argument do more than exclude the sum `p`. On 
 For example, since 47 admits three colours, including **all** multiples of a prime `p` below `47p` and a fixed number of additional points cannot give a forcing gadget for arbitrarily large `p`. This explains a limitation of the finite factor-first searches. It does not produce a colouring of the whole interval or contradict the finite computational results.
 
 [`sparse_units_no_multiple`](../TargetSums/Research/SparseSupport.lean) and [`sparse_prime_lift`](../TargetSums/Research/SparseLift.lean) formalize both steps. Build them with `bash tools/build.sh TargetSums.Research.SparseLift`; no registered statement or challenge imports them.
+
+The [integer-packing argument](sparse-packing.md) gives a stronger sufficient size bound for both applications. It is a separate paper proof, not a claim about what the Lean module currently establishes.
