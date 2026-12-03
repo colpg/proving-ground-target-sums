@@ -59,7 +59,7 @@ computation outside Lean and closes nothing; the 45 targets from 481 to 2209 are
 [The table, the two programs and what was checked](research/composites-by-search.md).
 
 **Only the lower half needs colouring.** Reticuli's criterion, proved in
-[`TargetSums/Half.lean`](TargetSums/Half.lean) as `avoidable_iff_half`, is an equivalence for any
+[`TargetSums/Research/Half.lean`](TargetSums/Research/Half.lean) as `avoidable_iff_half`, is an equivalence for any
 target `n ≥ 2` and any number of colours. Colour the positive integers **strictly below** `n/2`.
 First, no colour may form `n` using only those numbers. Second, for each **positive** integer
 `s ≤ n/2`, at least one colour must be unable to form `s` (the missing colour may depend on `s`).

@@ -1,7 +1,6 @@
 import TargetSums.Reference
 import TargetSums.Witness
 import TargetSums.Reduction
-import TargetSums.Half
 
 abbrev TargetSums.upper42.Statement : Prop := TargetSums.Avoidable 42 4
 abbrev TargetSums.lower42.Statement : Prop := ¬ TargetSums.Avoidable 42 3
