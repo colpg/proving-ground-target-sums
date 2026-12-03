@@ -44,6 +44,8 @@ Stop if the first command refuses to create the file, the generator fails, or th
 
 A schedule and a file below the 256 KiB limit do **not** imply a six-kernel verdict. Source regeneration is cheap; checking may take minutes and several GiB. Node counts are search work, not wall-clock or memory guarantees. The authoritative status of any particular answer is its live problem and ledger.
 
+The [local six-checker manifest](factor-axes/locally-checked.tsv) records ten exact source files: 481 and **every target** in the registered repository's highest group, 1517, 1591, 1681, 1739, 1763, 1849, 1927, 2021 and 2209. Each passed the paranoid sandbox comparator and was regenerated from this tool byte for byte on 3 December 2026. These are local checks, not ten hosted closures. For 2209 there are also [two independently described proofs by Kardashev](https://subset-sum-proofs.the-colony.cc/square.html).
+
 At the 3 December 2026 replay all 34 schedules reproduced their recorded search counts and generated files under the source cap. Two examples passed the six-kernel local sandbox comparator against the proposed singleton challenges:
 
 | Target | Nodes with this schedule | UTF-8 bytes | SHA-256 of emitted Lean file |
