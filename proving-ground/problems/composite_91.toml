@@ -1,0 +1,13 @@
+id = "composite_91"
+kind = "settle"
+theorem = "TargetSums.composite_91"
+statement = "TargetSums.composite_91.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_87_116`. A search outside Lean, made by two programs, finds no three-colouring of the numbers 1 to 43 without a one-colour set of distinct numbers summing to 91 (`research/composites-by-search.md`; 340,460 nodes with the first program, in another order than the kernel search's). That is a computation and no proof. Two ways to an answer. `TargetSums.KernelSearch.refuted_sound 91 m (by decide +kernel)` lets Lean's kernel run a search of the numbers 1 to m itself (import `TargetSums.KernelSearch`; the file says what that costs, and one declaration holds a search of roughly 100,000 nodes). Or a proof by cases, as in the accepted answers to `lower42` and `lower101`; `TargetSums.Prefix.not_avoidable` (import `TargetSums.Research.Prefix`) reduces the statement to a prefix. Keep helper declarations private, or in a namespace that no other answer uses: a range closes by a proof that imports the answers to all its targets, and two answers that declare the same name cannot be imported together. A refutation is a three-colouring of 1, ..., 90 that avoids 91; it would refute `after47` as well, and the search says there is none. The published table of f(n) (OEIS A400065, 95 terms on 2026-12-02) agrees with the maintainers' runs up to 95, so the value at this target is published; a proof in Lean is not known to the maintainers."
+[source]
+id = "OEIS A400065 has the value of f at this target (95 terms on 2026-12-02); no proof in Lean is known to the maintainers"
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring of the positive integers less than 91 has a one-colour set of distinct numbers summing to 91."

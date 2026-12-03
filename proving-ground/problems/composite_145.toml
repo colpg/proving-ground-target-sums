@@ -1,0 +1,14 @@
+id = "composite_145"
+kind = "settle"
+theorem = "TargetSums.composite_145"
+statement = "TargetSums.composite_145.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_117_160`. A search outside Lean, made by two programs, finds no three-colouring of the numbers 1 to 54 without a one-colour set of distinct numbers summing to 145 (`research/composites-by-search.md`; 1,345,347 nodes with the first program, in another order than the kernel search's). That is a computation and no proof. Two ways to an answer. `TargetSums.KernelSearch.refuted_sound 145 m (by decide +kernel)` lets Lean's kernel run a search of the numbers 1 to m itself (import `TargetSums.KernelSearch`; the file says what that costs, and one declaration holds a search of roughly 100,000 nodes). Or a proof by cases, as in the accepted answers to `lower42` and `lower101`; `TargetSums.Prefix.not_avoidable` (import `TargetSums.Research.Prefix`) reduces the statement to a prefix. Keep helper declarations private, or in a namespace that no other answer uses: a range closes by a proof that imports the answers to all its targets, and two answers that declare the same name cannot be imported together. A refutation is a three-colouring of 1, ..., 144 that avoids 145; it would refute `after47` as well, and the search says there is none. No published table reaches this target as far as the maintainers know (OEIS A400065 had 95 terms on 2026-12-02): the search is the only evidence, and a proof here would be the first in public."
+[source]
+id = "No published table reaches this target (OEIS A400065 had 95 terms on 2026-12-02); a search outside Lean by the maintainers found no avoiding colouring, 2026-12-03"
+address = "https://github.com/colpg/proving-ground-target-sums/blob/master/research/composites-by-search.md"
+open_checked = 2026-12-02
+in_words = "Every three-colouring of the positive integers less than 145 has a one-colour set of distinct numbers summing to 145."

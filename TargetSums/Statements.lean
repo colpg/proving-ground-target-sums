@@ -34,3 +34,167 @@ abbrev TargetSums.frontier_primes_56.Statement : Prop :=
 abbrev TargetSums.frontier_composites_56.Statement : Prop :=
   ∀ n : Nat, 56 ≤ n → n ≤ 2209 → TargetSums.Primitive n →
     ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+
+/-! ## The composite targets one by one: a cut of `frontier_composites_56` by the maintainer, 2026-12-03
+
+`frontier_composites_56` ranges over 124 targets. Each is a problem of its own, `composite_<n>`. Between them and the
+parent stand 11 ranges of at most twelve targets, `composites_<a>_<b>`: the ranges tile 56 to 2209, and the cut of a
+range has the kernel check that its targets are all the primitive composites in it (`TargetSums/RangeCheck.lean`). -/
+
+abbrev TargetSums.composites_56_71.Statement : Prop :=
+  ∀ n : Nat, 56 ≤ n → n ≤ 71 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_56.Statement : Prop := ¬TargetSums.Avoidable 56 3
+abbrev TargetSums.composite_57.Statement : Prop := ¬TargetSums.Avoidable 57 3
+abbrev TargetSums.composite_58.Statement : Prop := ¬TargetSums.Avoidable 58 3
+abbrev TargetSums.composite_60.Statement : Prop := ¬TargetSums.Avoidable 60 3
+abbrev TargetSums.composite_62.Statement : Prop := ¬TargetSums.Avoidable 62 3
+abbrev TargetSums.composite_63.Statement : Prop := ¬TargetSums.Avoidable 63 3
+abbrev TargetSums.composite_64.Statement : Prop := ¬TargetSums.Avoidable 64 3
+abbrev TargetSums.composite_65.Statement : Prop := ¬TargetSums.Avoidable 65 3
+abbrev TargetSums.composite_66.Statement : Prop := ¬TargetSums.Avoidable 66 3
+abbrev TargetSums.composite_68.Statement : Prop := ¬TargetSums.Avoidable 68 3
+abbrev TargetSums.composite_69.Statement : Prop := ¬TargetSums.Avoidable 69 3
+abbrev TargetSums.composite_70.Statement : Prop := ¬TargetSums.Avoidable 70 3
+abbrev TargetSums.composites_72_86.Statement : Prop :=
+  ∀ n : Nat, 72 ≤ n → n ≤ 86 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_72.Statement : Prop := ¬TargetSums.Avoidable 72 3
+abbrev TargetSums.composite_74.Statement : Prop := ¬TargetSums.Avoidable 74 3
+abbrev TargetSums.composite_75.Statement : Prop := ¬TargetSums.Avoidable 75 3
+abbrev TargetSums.composite_76.Statement : Prop := ¬TargetSums.Avoidable 76 3
+abbrev TargetSums.composite_77.Statement : Prop := ¬TargetSums.Avoidable 77 3
+abbrev TargetSums.composite_78.Statement : Prop := ¬TargetSums.Avoidable 78 3
+abbrev TargetSums.composite_80.Statement : Prop := ¬TargetSums.Avoidable 80 3
+abbrev TargetSums.composite_81.Statement : Prop := ¬TargetSums.Avoidable 81 3
+abbrev TargetSums.composite_82.Statement : Prop := ¬TargetSums.Avoidable 82 3
+abbrev TargetSums.composite_84.Statement : Prop := ¬TargetSums.Avoidable 84 3
+abbrev TargetSums.composite_85.Statement : Prop := ¬TargetSums.Avoidable 85 3
+abbrev TargetSums.composite_86.Statement : Prop := ¬TargetSums.Avoidable 86 3
+abbrev TargetSums.composites_87_116.Statement : Prop :=
+  ∀ n : Nat, 87 ≤ n → n ≤ 116 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_87.Statement : Prop := ¬TargetSums.Avoidable 87 3
+abbrev TargetSums.composite_88.Statement : Prop := ¬TargetSums.Avoidable 88 3
+abbrev TargetSums.composite_90.Statement : Prop := ¬TargetSums.Avoidable 90 3
+abbrev TargetSums.composite_91.Statement : Prop := ¬TargetSums.Avoidable 91 3
+abbrev TargetSums.composite_92.Statement : Prop := ¬TargetSums.Avoidable 92 3
+abbrev TargetSums.composite_93.Statement : Prop := ¬TargetSums.Avoidable 93 3
+abbrev TargetSums.composite_94.Statement : Prop := ¬TargetSums.Avoidable 94 3
+abbrev TargetSums.composite_95.Statement : Prop := ¬TargetSums.Avoidable 95 3
+abbrev TargetSums.composite_99.Statement : Prop := ¬TargetSums.Avoidable 99 3
+abbrev TargetSums.composite_105.Statement : Prop := ¬TargetSums.Avoidable 105 3
+abbrev TargetSums.composite_111.Statement : Prop := ¬TargetSums.Avoidable 111 3
+abbrev TargetSums.composite_115.Statement : Prop := ¬TargetSums.Avoidable 115 3
+abbrev TargetSums.composites_117_160.Statement : Prop :=
+  ∀ n : Nat, 117 ≤ n → n ≤ 160 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_117.Statement : Prop := ¬TargetSums.Avoidable 117 3
+abbrev TargetSums.composite_119.Statement : Prop := ¬TargetSums.Avoidable 119 3
+abbrev TargetSums.composite_121.Statement : Prop := ¬TargetSums.Avoidable 121 3
+abbrev TargetSums.composite_123.Statement : Prop := ¬TargetSums.Avoidable 123 3
+abbrev TargetSums.composite_125.Statement : Prop := ¬TargetSums.Avoidable 125 3
+abbrev TargetSums.composite_129.Statement : Prop := ¬TargetSums.Avoidable 129 3
+abbrev TargetSums.composite_133.Statement : Prop := ¬TargetSums.Avoidable 133 3
+abbrev TargetSums.composite_135.Statement : Prop := ¬TargetSums.Avoidable 135 3
+abbrev TargetSums.composite_141.Statement : Prop := ¬TargetSums.Avoidable 141 3
+abbrev TargetSums.composite_143.Statement : Prop := ¬TargetSums.Avoidable 143 3
+abbrev TargetSums.composite_145.Statement : Prop := ¬TargetSums.Avoidable 145 3
+abbrev TargetSums.composite_155.Statement : Prop := ¬TargetSums.Avoidable 155 3
+abbrev TargetSums.composites_161_246.Statement : Prop :=
+  ∀ n : Nat, 161 ≤ n → n ≤ 246 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_161.Statement : Prop := ¬TargetSums.Avoidable 161 3
+abbrev TargetSums.composite_169.Statement : Prop := ¬TargetSums.Avoidable 169 3
+abbrev TargetSums.composite_175.Statement : Prop := ¬TargetSums.Avoidable 175 3
+abbrev TargetSums.composite_185.Statement : Prop := ¬TargetSums.Avoidable 185 3
+abbrev TargetSums.composite_187.Statement : Prop := ¬TargetSums.Avoidable 187 3
+abbrev TargetSums.composite_203.Statement : Prop := ¬TargetSums.Avoidable 203 3
+abbrev TargetSums.composite_205.Statement : Prop := ¬TargetSums.Avoidable 205 3
+abbrev TargetSums.composite_209.Statement : Prop := ¬TargetSums.Avoidable 209 3
+abbrev TargetSums.composite_215.Statement : Prop := ¬TargetSums.Avoidable 215 3
+abbrev TargetSums.composite_217.Statement : Prop := ¬TargetSums.Avoidable 217 3
+abbrev TargetSums.composite_221.Statement : Prop := ¬TargetSums.Avoidable 221 3
+abbrev TargetSums.composite_235.Statement : Prop := ¬TargetSums.Avoidable 235 3
+abbrev TargetSums.composites_247_376.Statement : Prop :=
+  ∀ n : Nat, 247 ≤ n → n ≤ 376 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_247.Statement : Prop := ¬TargetSums.Avoidable 247 3
+abbrev TargetSums.composite_253.Statement : Prop := ¬TargetSums.Avoidable 253 3
+abbrev TargetSums.composite_259.Statement : Prop := ¬TargetSums.Avoidable 259 3
+abbrev TargetSums.composite_287.Statement : Prop := ¬TargetSums.Avoidable 287 3
+abbrev TargetSums.composite_289.Statement : Prop := ¬TargetSums.Avoidable 289 3
+abbrev TargetSums.composite_299.Statement : Prop := ¬TargetSums.Avoidable 299 3
+abbrev TargetSums.composite_301.Statement : Prop := ¬TargetSums.Avoidable 301 3
+abbrev TargetSums.composite_319.Statement : Prop := ¬TargetSums.Avoidable 319 3
+abbrev TargetSums.composite_323.Statement : Prop := ¬TargetSums.Avoidable 323 3
+abbrev TargetSums.composite_329.Statement : Prop := ¬TargetSums.Avoidable 329 3
+abbrev TargetSums.composite_341.Statement : Prop := ¬TargetSums.Avoidable 341 3
+abbrev TargetSums.composite_361.Statement : Prop := ¬TargetSums.Avoidable 361 3
+abbrev TargetSums.composites_377_480.Statement : Prop :=
+  ∀ n : Nat, 377 ≤ n → n ≤ 480 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_377.Statement : Prop := ¬TargetSums.Avoidable 377 3
+abbrev TargetSums.composite_391.Statement : Prop := ¬TargetSums.Avoidable 391 3
+abbrev TargetSums.composite_403.Statement : Prop := ¬TargetSums.Avoidable 403 3
+abbrev TargetSums.composite_407.Statement : Prop := ¬TargetSums.Avoidable 407 3
+abbrev TargetSums.composite_437.Statement : Prop := ¬TargetSums.Avoidable 437 3
+abbrev TargetSums.composite_451.Statement : Prop := ¬TargetSums.Avoidable 451 3
+abbrev TargetSums.composite_473.Statement : Prop := ¬TargetSums.Avoidable 473 3
+abbrev TargetSums.composites_481_696.Statement : Prop :=
+  ∀ n : Nat, 481 ≤ n → n ≤ 696 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_481.Statement : Prop := ¬TargetSums.Avoidable 481 3
+abbrev TargetSums.composite_493.Statement : Prop := ¬TargetSums.Avoidable 493 3
+abbrev TargetSums.composite_517.Statement : Prop := ¬TargetSums.Avoidable 517 3
+abbrev TargetSums.composite_527.Statement : Prop := ¬TargetSums.Avoidable 527 3
+abbrev TargetSums.composite_529.Statement : Prop := ¬TargetSums.Avoidable 529 3
+abbrev TargetSums.composite_533.Statement : Prop := ¬TargetSums.Avoidable 533 3
+abbrev TargetSums.composite_551.Statement : Prop := ¬TargetSums.Avoidable 551 3
+abbrev TargetSums.composite_559.Statement : Prop := ¬TargetSums.Avoidable 559 3
+abbrev TargetSums.composite_589.Statement : Prop := ¬TargetSums.Avoidable 589 3
+abbrev TargetSums.composite_611.Statement : Prop := ¬TargetSums.Avoidable 611 3
+abbrev TargetSums.composite_629.Statement : Prop := ¬TargetSums.Avoidable 629 3
+abbrev TargetSums.composite_667.Statement : Prop := ¬TargetSums.Avoidable 667 3
+abbrev TargetSums.composites_697_960.Statement : Prop :=
+  ∀ n : Nat, 697 ≤ n → n ≤ 960 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_697.Statement : Prop := ¬TargetSums.Avoidable 697 3
+abbrev TargetSums.composite_703.Statement : Prop := ¬TargetSums.Avoidable 703 3
+abbrev TargetSums.composite_713.Statement : Prop := ¬TargetSums.Avoidable 713 3
+abbrev TargetSums.composite_731.Statement : Prop := ¬TargetSums.Avoidable 731 3
+abbrev TargetSums.composite_779.Statement : Prop := ¬TargetSums.Avoidable 779 3
+abbrev TargetSums.composite_799.Statement : Prop := ¬TargetSums.Avoidable 799 3
+abbrev TargetSums.composite_817.Statement : Prop := ¬TargetSums.Avoidable 817 3
+abbrev TargetSums.composite_841.Statement : Prop := ¬TargetSums.Avoidable 841 3
+abbrev TargetSums.composite_851.Statement : Prop := ¬TargetSums.Avoidable 851 3
+abbrev TargetSums.composite_893.Statement : Prop := ¬TargetSums.Avoidable 893 3
+abbrev TargetSums.composite_899.Statement : Prop := ¬TargetSums.Avoidable 899 3
+abbrev TargetSums.composite_943.Statement : Prop := ¬TargetSums.Avoidable 943 3
+abbrev TargetSums.composites_961_1516.Statement : Prop :=
+  ∀ n : Nat, 961 ≤ n → n ≤ 1516 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_961.Statement : Prop := ¬TargetSums.Avoidable 961 3
+abbrev TargetSums.composite_989.Statement : Prop := ¬TargetSums.Avoidable 989 3
+abbrev TargetSums.composite_1073.Statement : Prop := ¬TargetSums.Avoidable 1073 3
+abbrev TargetSums.composite_1081.Statement : Prop := ¬TargetSums.Avoidable 1081 3
+abbrev TargetSums.composite_1147.Statement : Prop := ¬TargetSums.Avoidable 1147 3
+abbrev TargetSums.composite_1189.Statement : Prop := ¬TargetSums.Avoidable 1189 3
+abbrev TargetSums.composite_1247.Statement : Prop := ¬TargetSums.Avoidable 1247 3
+abbrev TargetSums.composite_1271.Statement : Prop := ¬TargetSums.Avoidable 1271 3
+abbrev TargetSums.composite_1333.Statement : Prop := ¬TargetSums.Avoidable 1333 3
+abbrev TargetSums.composite_1363.Statement : Prop := ¬TargetSums.Avoidable 1363 3
+abbrev TargetSums.composite_1369.Statement : Prop := ¬TargetSums.Avoidable 1369 3
+abbrev TargetSums.composite_1457.Statement : Prop := ¬TargetSums.Avoidable 1457 3
+abbrev TargetSums.composites_1517_2209.Statement : Prop :=
+  ∀ n : Nat, 1517 ≤ n → n ≤ 2209 → TargetSums.Primitive n →
+    ¬TargetSums.PrimeCase n → ¬TargetSums.Avoidable n 3
+abbrev TargetSums.composite_1517.Statement : Prop := ¬TargetSums.Avoidable 1517 3
+abbrev TargetSums.composite_1591.Statement : Prop := ¬TargetSums.Avoidable 1591 3
+abbrev TargetSums.composite_1681.Statement : Prop := ¬TargetSums.Avoidable 1681 3
+abbrev TargetSums.composite_1739.Statement : Prop := ¬TargetSums.Avoidable 1739 3
+abbrev TargetSums.composite_1763.Statement : Prop := ¬TargetSums.Avoidable 1763 3
+abbrev TargetSums.composite_1849.Statement : Prop := ¬TargetSums.Avoidable 1849 3
+abbrev TargetSums.composite_1927.Statement : Prop := ¬TargetSums.Avoidable 1927 3
+abbrev TargetSums.composite_2021.Statement : Prop := ¬TargetSums.Avoidable 2021 3
+abbrev TargetSums.composite_2209.Statement : Prop := ¬TargetSums.Avoidable 2209 3

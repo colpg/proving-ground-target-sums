@@ -1,0 +1,13 @@
+id = "composite_84"
+kind = "settle"
+theorem = "TargetSums.composite_84"
+statement = "TargetSums.composite_84.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_72_86`. It is twice 42, and `lower42` is closed: the cut `composite_84_by_lower42` gives this statement from that one by `TargetSums.forced_multiple`, so this problem closes through its cut and needs no answer of its own. A search outside Lean, made by two programs, finds no three-colouring of the numbers 1 to 41 without a one-colour set of distinct numbers summing to 84 (`research/composites-by-search.md`; 313,259 nodes with the first program, in another order than the kernel search's). That is a computation and no proof. "
+[source]
+id = "OEIS A400065 has the value of f at this target (95 terms on 2026-12-02); it follows from the accepted answer to lower42"
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring of the positive integers less than 84 has a one-colour set of distinct numbers summing to 84."

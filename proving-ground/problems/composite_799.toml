@@ -1,0 +1,14 @@
+id = "composite_799"
+kind = "settle"
+theorem = "TargetSums.composite_799"
+statement = "TargetSums.composite_799.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_697_960`. Nothing is known to the maintainers at this target: no search of theirs has finished at it, and the search that found no colouring at the first 79 targets stops before it (`research/composites-by-search.md`). It is 17 times 47, both prime. If an answer needs helper declarations, keep them private or in a namespace that no other answer uses: a range closes by a proof that imports the answers to all its targets. A refutation is a three-colouring of 1, ..., 798 that avoids 799; it would refute `after47` as well."
+[source]
+id = "No table known to the maintainers reaches this target (OEIS A400065 had 95 terms on 2026-12-02), and no search of theirs has finished at it"
+address = "https://github.com/colpg/proving-ground-target-sums/blob/master/research/composites-by-search.md"
+open_checked = 2026-12-02
+in_words = "Every three-colouring of the positive integers less than 799 has a one-colour set of distinct numbers summing to 799."
