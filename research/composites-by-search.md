@@ -181,7 +181,7 @@ A proof that Lean's kernel checks. The trees above have 10^5 nodes and more. The
 on this goal are far smaller than such a tree, because they choose what to branch on. How small a kernel-checked
 refutation of each of these targets can be made is open work; the table says which targets a search settles and at
 which prefix, and that is where such a proof can start. For the 45 targets from 481 on, nothing is known
-to the maintainers.
+to the maintainers at the time of this prefix experiment. A [later full-domain factor-axis search](factor-axes.md) reports computational evidence for those 45 as well; it is a separate experiment, not a Lean proof.
 
 ## Run it
 
