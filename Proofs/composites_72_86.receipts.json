@@ -1,0 +1,108 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "7af606827599704c6b4176c76c55a39bd4ca0b73830cbb613cbae107f83ac653",
+  "reason_code": "timeout"
+ },
+ "cut": "composites_72_86_by_target",
+ "goal": "target-sums",
+ "goal_commit": "0d3374040c4045142a5f83c5a7672b734e6b3cdf",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "composites_72_86",
+ "parent_fingerprint": "72289d513095fa3af0370c3a40c2bdce11f8b251369ebd260066726ad4496f60",
+ "rests_on": [
+  {
+   "entry": "e80879ea2b250735c0079fd59d664f0f1227f19f5e1c354fb5d4ec9b4096b6a9",
+   "fingerprint": "f2a0e92e30ea25af29583c672f6153aa20e31aab69321671293b175f970b1115",
+   "id": "composites_72_86_by_target",
+   "seq": 708,
+   "what": "cut"
+  },
+  {
+   "entry": "1f984bce36854c57dda96f678e91a8c6cd935293e27f80d2af0eedb45c9648d8",
+   "fingerprint": "e329aadf29cbc5062f4813831a325453d30842a2dbbf23176e20b3a1738ab7d6",
+   "id": "composite_72",
+   "seq": 742,
+   "what": "child"
+  },
+  {
+   "entry": "f490e92c488ed0ab4b099d970ad3012577d1c727cf7587e9d13c3b2e36ea09e5",
+   "fingerprint": "3ac4c922551ad16261839749b0680287d0cff45b3311b1ad0ea307441682c689",
+   "id": "composite_74",
+   "seq": 743,
+   "what": "child"
+  },
+  {
+   "entry": "364a182275f5f5f52115d2272022b731f347b0a634ecc9f9162362892481e0f5",
+   "fingerprint": "b8c774e4a660d8072ef3d176839464d11a2362fe05f85878d53bf98586da0998",
+   "id": "composite_75",
+   "seq": 744,
+   "what": "child"
+  },
+  {
+   "entry": "d41ffc5b538d81fec881add9edf2121760359b67d8650ef71394c44d35e5d91f",
+   "fingerprint": "e80fa19a8e1fcf7f4a60020222ab0d489c49711783fb4e48060d289f4f18bcdc",
+   "id": "composite_76",
+   "seq": 745,
+   "what": "child"
+  },
+  {
+   "entry": "9488911e0d2713e04e571527776e218cdc550f132b62350cf8d5dcf7ae7fd75a",
+   "fingerprint": "055a0f8eb8ae4113613fc62329353954821814ae0285dd515ab6e29ef40fa21f",
+   "id": "composite_77",
+   "seq": 746,
+   "what": "child"
+  },
+  {
+   "entry": "a017fb4d546e5659a19f3696556880d16fa53daaae61d7d566c696b80ecdc194",
+   "fingerprint": "5856c7b1164b4a9c18218857847a7fc109803d8046e0ef9e308b2dbac2083a1b",
+   "id": "composite_78",
+   "seq": 747,
+   "what": "child"
+  },
+  {
+   "entry": "878c67d72fcb1849e878b9cd4e1d9fe4c7e1575ac9a30253e24b0f62fdce16c5",
+   "fingerprint": "24dd2e95cafa0f1a7b0517144bf1d45b7e2aaebbf325b60b2eb62384d2e9a16a",
+   "id": "composite_80",
+   "seq": 748,
+   "what": "child"
+  },
+  {
+   "entry": "679553cfdd452297040c089f7cc7bd2e3a2048f8247211c5f384f2bc670449b6",
+   "fingerprint": "c5e2fd70ab96a2a4d7b2332d170da764988f42a48a49d2e8fb67d39a7c1b1fad",
+   "id": "composite_81",
+   "seq": 749,
+   "what": "child"
+  },
+  {
+   "entry": "8264477205c5a6ffb2a31ae42d0787ea45de05f5febc68a1cb5b6b532eaf2642",
+   "fingerprint": "1d0215cd187959864b47128f91eda1800d26949763327d2387e0ffc70ad32bf9",
+   "id": "composite_82",
+   "seq": 751,
+   "what": "child"
+  },
+  {
+   "entry": "98afd54886248eb6077ced2b4ea4f3518d7c37aa596817d6b22328739d98f3c6",
+   "fingerprint": "923d783b5e176a92199a341f48cc8b06bef36cb0c3b59744a7ab67137752df0f",
+   "id": "composite_84",
+   "seq": 726,
+   "what": "child"
+  },
+  {
+   "entry": "5de95e4c2372165c4ee80b71dfceda0568a35c88b0707824b7080f7ded20dd5f",
+   "fingerprint": "c6138ef3656dd88284ca099efdc502e5d2e57b67762ba2fe58bf169bbe083bb9",
+   "id": "composite_85",
+   "seq": 752,
+   "what": "child"
+  },
+  {
+   "entry": "b57da4faf3bbce2e18e9f46ffa0e683bb41c2feb4c190fc82a2805928194fff3",
+   "fingerprint": "2eb5e763aab16a1dab270ef74aefd7acc75a667674d36e9f66b6606da9106443",
+   "id": "composite_86",
+   "seq": 753,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
