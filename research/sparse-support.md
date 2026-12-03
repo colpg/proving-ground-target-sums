@@ -34,3 +34,13 @@ bash tools/build.sh TargetSums.Research.SparseSupport
 
 [Lean proof](../TargetSums/Research/SparseSupport.lean): `TargetSums.SparseSupport.sparse_units` and
 `TargetSums.SparseSupport.sparse_prime`. The module is not imported by the registered problems or cuts.
+
+## What changes for a prime multiple?
+
+Suppose `m` can be avoided with `r ≥ 2` colours, and `p` is prime. On a chosen support of legal numbers below `mp`, let `k` count **only entries not divisible by p**. If `(k+1)^k < p`, there is an `r`-colouring of that support with no monochromatic strictly increasing sublist summing to `mp`. There is no separate bound on the number of entries divisible by `p`.
+
+Why: the two signs from the prime argument do more than exclude the sum `p`. On entries coprime to `p`, they exclude **every multiple of p** for every *nonempty* monochromatic sublist. Reuse those two labels among the `r` colours. Colour each entry `p·x` by the avoiding colour of `x` for target `m`. A monochromatic sum using any off-axis entries has nonzero residue; a sum using only multiples would, on division by `p`, contradict the avoiding colouring of `m`.
+
+For example, since 47 admits three colours, including **all** multiples of a prime `p` below `47p` and a fixed number of additional points cannot give a forcing gadget for arbitrarily large `p`. This explains a limitation of the finite factor-first searches. It does not produce a colouring of the whole interval or contradict the finite computational results.
+
+[`sparse_units_no_multiple`](../TargetSums/Research/SparseSupport.lean) and [`sparse_prime_lift`](../TargetSums/Research/SparseLift.lean) formalize both steps. Build them with `bash tools/build.sh TargetSums.Research.SparseLift`; no registered statement or challenge imports them.
