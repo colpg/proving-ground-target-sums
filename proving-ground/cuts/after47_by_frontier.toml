@@ -1,0 +1,5 @@
+id = "after47_by_frontier"
+parent = "after47"
+children = ["band_48_55", "frontier_primes_56", "frontier_composites_56"]
+theorem = "TargetSums.after47_by_frontier"
+proposal = "bd22e438-fbf4-4e60-bbea-d6ef74c78a7d"

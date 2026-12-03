@@ -22,10 +22,13 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
 
 #statements_rest_only_on_permitted_axioms
   TargetSums.after47.Statement
+  TargetSums.band_48_55.Statement
   TargetSums.exact101.Statement
   TargetSums.exact42.Statement
   TargetSums.exact43.Statement
   TargetSums.exact47.Statement
+  TargetSums.frontier_composites_56.Statement
+  TargetSums.frontier_primes_56.Statement
   TargetSums.lower101.Statement
   TargetSums.lower42.Statement
   TargetSums.upper101.Statement
