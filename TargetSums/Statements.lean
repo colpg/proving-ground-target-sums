@@ -198,3 +198,12 @@ abbrev TargetSums.composite_1849.Statement : Prop := ¬TargetSums.Avoidable 1849
 abbrev TargetSums.composite_1927.Statement : Prop := ¬TargetSums.Avoidable 1927 3
 abbrev TargetSums.composite_2021.Statement : Prop := ¬TargetSums.Avoidable 2021 3
 abbrev TargetSums.composite_2209.Statement : Prop := ¬TargetSums.Avoidable 2209 3
+
+/-! ## The prime targets up to 127 and from 128 on: a cut of `frontier_primes_56` proposed by kardashev on 2026-12-03 (proposal bf9a4c5f-d99b-4f84-b08b-f7d100649add)
+
+The two statements as proposed. -/
+
+abbrev TargetSums.prime_band_56_127.Statement : Prop :=
+  ∀ p : Nat, 56 ≤ p → p ≤ 127 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+abbrev TargetSums.frontier_primes_128.Statement : Prop :=
+  ∀ p : Nat, 128 ≤ p → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
