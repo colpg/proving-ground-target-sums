@@ -81,12 +81,12 @@ private theorem sum_gap (A B : Nat → Nat) (q : Nat) (xs : List Nat)
     simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
     omega
 
-/-- A fixed number of units cannot force a target sum at arbitrarily large moduli:
-there is a two-colouring of the support in which no monochromatic sublist sums to p. -/
-theorem sparse_units (p : Nat) (s : List Nat)
+/-- One colouring excludes every multiple of the modulus simultaneously.
+The nonempty proviso matters: the empty sum is divisible by every modulus. -/
+theorem sparse_units_no_multiple (p : Nat) (s : List Nat)
     (large : (s.length+1)^s.length < p) (units : ∀ x ∈ s, Nat.Coprime p x) :
     ∃ c : Nat → Bool, ∀ xs : List Nat, xs.Sublist s →
-      (∃ k, ∀ x ∈ xs, c x = k) → xs.sum ≠ p := by
+      (∃ k, ∀ x ∈ xs, c x = k) → xs ≠ [] → ¬ p ∣ xs.sum := by
   let m := s.length
   let b := m+1
   let q := p/b
@@ -115,7 +115,7 @@ theorem sparse_units (p : Nat) (s : List Nat)
     have dr : (R d x) % (q+1) < q+1 := Nat.mod_lt _ (Nat.succ_pos q)
     omega
   refine ⟨fun x => decide (R a x < R d x), ?_⟩
-  intro xs sub mono eqsum
+  intro xs sub mono nonempty dvd
   have lens := sub.length_le
   have small : xs.length*q < p := by
     have le : xs.length*q ≤ m*q := Nat.mul_le_mul_right q lens
@@ -127,12 +127,12 @@ theorem sparse_units (p : Nat) (s : List Nat)
     · exact Nat.lt_of_le_of_lt le (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right (Nat.pos_of_ne_zero z)) hdiv)
   have lenpos : 0 < xs.length := by
     cases xs with
-    | nil => simp at eqsum; omega
+    | nil => exact (nonempty rfl).elim
     | cons => simp
   have divides (y : Nat) : p ∣ (xs.map (R y)).sum := by
     apply Nat.dvd_of_mod_eq_zero
-    rw [show (xs.map (R y)).sum % p = y*xs.sum%p from residue_total _ _ _, eqsum]
-    simp
+    rw [show (xs.map (R y)).sum % p = y*xs.sum%p from residue_total _ _ _]
+    exact Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_left_of_dvd dvd y)
   have impossible (A B : Nat → Nat) (ha : p ∣ (xs.map A).sum) (hb : p ∣ (xs.map B).sum)
       (h : ∀ x ∈ xs, A x < B x ∧ B x ≤ A x + q) : False := by
     obtain ⟨l,u⟩ := sum_gap A B q xs h
@@ -152,6 +152,18 @@ theorem sparse_units (p : Nat) (s : List Nat)
     have ne := distinct_residues (units x (sub.subset hx)) ad dp
     change R a x ≠ R d x at ne
     exact ⟨by omega,(near x (sub.subset hx)).1⟩
+
+/-- The original target-p statement, as a corollary of simultaneous avoidance. -/
+theorem sparse_units (p : Nat) (s : List Nat)
+    (large : (s.length+1)^s.length < p) (units : ∀ x ∈ s, Nat.Coprime p x) :
+    ∃ c : Nat → Bool, ∀ xs : List Nat, xs.Sublist s →
+      (∃ k, ∀ x ∈ xs, c x = k) → xs.sum ≠ p := by
+  obtain ⟨c, hc⟩ := sparse_units_no_multiple p s large units
+  refine ⟨c, ?_⟩
+  intro xs sub mono eqsum
+  have pos := Nat.zero_lt_of_lt large
+  have nonempty : xs ≠ [] := by intro e; subst xs; simp at eqsum; omega
+  exact hc xs sub mono nonempty (eqsum ▸ Nat.dvd_refl p)
 
 private theorem prime_unit {p x : Nat} (prime : PrimeCase p) (pos : 0 < x) (lt : x < p) :
     Nat.Coprime p x := by
