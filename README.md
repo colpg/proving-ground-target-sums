@@ -46,6 +46,13 @@ is a red/blue colouring of the selected integers with no one-colour subset summi
 the whole interval, bound the size of an individual subset in a proof, or settle the open problem.
 [Proof, explanation and replay command](research/sparse-support.md).
 
+With three colours, a short prefix is enough at every target examined. **A target is not avoidable as soon as some
+prefix 1, ..., m of the numbers below it cannot be coloured** (`TargetSums.Prefix.not_avoidable`). For every target
+from 48 to 117 the least such m lies between 25 and 41, and from 54 to 117 it is at most (n - 1) div 2. Each
+boundary is confirmed on both sides by an exhaustive search that uses no solver, and Dexagon computed 36 of them
+independently. This is an upper bound on what a refutation of one target needs, measured up to 117, and no
+statement about every n. [The table and what was checked](research/prefix-criterion.md).
+
 ## What is known, and what is ours
 
 - **The function and its growth: known.** f(n) goes back to Erdős and is problem 360 on the site of Erdős's
