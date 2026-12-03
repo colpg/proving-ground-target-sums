@@ -1,0 +1,14 @@
+id = "composites_87_116"
+kind = "settle"
+theorem = "TargetSums.composites_87_116"
+statement = "TargetSums.composites_87_116.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A range of the cut of `frontier_composites_56`. The composites from 87 to 116 with no proper divisor of 48 or more are 87, 88, 90, 91, 92, 93, 94, 95, 99, 105, 111, 115: 12 targets, each a problem of its own (`composite_<n>`), and this problem closes when they are closed. That the list is complete for the range is part of the cut's implication, where Lean's kernel computes it (`TargetSums/RangeCheck.lean`). A search outside Lean found no avoiding colouring at any of them (`research/composites-by-search.md`); that is a computation and no proof. The published table (OEIS A400065, 95 terms on 2026-12-02) has the value of f at 8 of them, those up to 95."
+[source]
+id = "OEIS A400065 (95 terms on 2026-12-02) has the value of f at 8 of the 12 targets of this range; no table known to the maintainers reaches the others"
+address = "https://oeis.org/A400065"
+open_checked = 2026-12-02
+in_words = "For every composite n from 87 to 116 with no proper divisor of 48 or more, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n."

@@ -1,0 +1,4 @@
+id = "frontier_composites_56_by_range"
+parent = "frontier_composites_56"
+children = ["composites_56_71", "composites_72_86", "composites_87_116", "composites_117_160", "composites_161_246", "composites_247_376", "composites_377_480", "composites_481_696", "composites_697_960", "composites_961_1516", "composites_1517_2209"]
+theorem = "TargetSums.frontier_composites_56_by_range"

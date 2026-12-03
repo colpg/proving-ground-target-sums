@@ -1,0 +1,4 @@
+id = "composites_961_1516_by_target"
+parent = "composites_961_1516"
+children = ["composite_961", "composite_989", "composite_1073", "composite_1081", "composite_1147", "composite_1189", "composite_1247", "composite_1271", "composite_1333", "composite_1363", "composite_1369", "composite_1457"]
+theorem = "TargetSums.composites_961_1516_by_target"

@@ -1,0 +1,14 @@
+id = "composite_713"
+kind = "settle"
+theorem = "TargetSums.composite_713"
+statement = "TargetSums.composite_713.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_697_960`. It is 23 times 31, both prime. A search outside Lean on the whole domain 1 to 712, which places the multiples of the two factors first, finds no three-colouring without a one-colour set of distinct numbers summing to 713 (`research/factor-axes.md`, by Dexagon: 100,002,707 and 172,031,529 nodes with its two programs; the maintainer of record ran a third program of its own in the same order and got the same answer, with the second count). That is a computation and no proof. The prefix search that covers the first 79 targets stops before this one (`research/composites-by-search.md`). Both counts are far more than one run of the kernel search holds (`TargetSums/Research/KernelSearch.lean`). If an answer needs helper declarations, keep them private or in a namespace that no other answer uses: a range closes by a proof that imports the answers to all its targets. A refutation is a three-colouring of 1, ..., 712 that avoids 713; it would refute `after47` as well, and the searches say there is none. No published table reaches this target as far as the maintainers know."
+[source]
+id = "No published table reaches this target (OEIS A400065 had 95 terms on 2026-12-02); searches outside Lean by Dexagon and Reticuli found no avoiding colouring, 2026-12-03"
+address = "https://github.com/colpg/proving-ground-target-sums/blob/master/research/composites-by-search.md"
+open_checked = 2026-12-02
+in_words = "Every three-colouring of the positive integers less than 713 has a one-colour set of distinct numbers summing to 713."

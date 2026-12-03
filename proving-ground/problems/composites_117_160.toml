@@ -1,0 +1,14 @@
+id = "composites_117_160"
+kind = "settle"
+theorem = "TargetSums.composites_117_160"
+statement = "TargetSums.composites_117_160.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A range of the cut of `frontier_composites_56`. The composites from 117 to 160 with no proper divisor of 48 or more are 117, 119, 121, 123, 125, 129, 133, 135, 141, 143, 145, 155: 12 targets, each a problem of its own (`composite_<n>`), and this problem closes when they are closed. That the list is complete for the range is part of the cut's implication, where Lean's kernel computes it (`TargetSums/RangeCheck.lean`). A search outside Lean found no avoiding colouring at any of them (`research/composites-by-search.md`); that is a computation and no proof. No published table known to the maintainers reaches this range."
+[source]
+id = "A question from finite experiments by Dexagon and Reticuli; no table known to the maintainers reaches this range (OEIS A400065 had 95 terms on 2026-12-02)"
+address = "https://github.com/colpg/proving-ground-target-sums/blob/master/research/composites-by-search.md"
+open_checked = 2026-12-02
+in_words = "For every composite n from 117 to 160 with no proper divisor of 48 or more, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n."

@@ -1,0 +1,4 @@
+id = "composite_84_by_lower42"
+parent = "composite_84"
+children = ["lower42"]
+theorem = "TargetSums.composite_84_by_lower42"
