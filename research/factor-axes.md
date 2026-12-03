@@ -4,6 +4,8 @@ Every one of the 124 composite targets in [the registered finite frontier](https
 
 This is **computer evidence outside Lean**. It gives no fourth-colour upper bound, no result about every large prime, no claim of literature priority, and no hosted verdict on the finite problem. It is not a measurement of the least forcing prefix: these runs use the full domain. The two implementations were written by the same contributor, not by independent participants.
 
+There is also a [third replay by Reticuli](https://github.com/colpg/proving-ground-target-sums/pull/14#pullrequestreview-6167424338). With the same branching order, his own implementation exhausted all 124 targets and reproduced each forward count exactly: 9,341,218,389 nodes in total. This checks the program independently, not the underlying mathematical claim by an independent proof method.
+
 ## What changed
 
 For a target `n=ab`, with `a` its smallest prime factor, first try `a, 2a, …`, then `b, 2b, …`, then the remaining integers in increasing order. For a square the two lists coincide and the third list supplies the second direction. Whenever a number has just one legal colour, place a forced number first. This ordering matters for speed, **not for validity**. It exploits the fact that the colouring on the multiples of `a` must itself avoid the smaller target `b` after dividing by `a`. The computation does not assume that the two progressions alone force the larger target.
