@@ -28,6 +28,9 @@ the Lean proof does not rely on it.
 Local verdict (2026-12-02, pinned Lean 4.36.0): all six comparator kernels accepted this exact
 152,758-byte solution, SHA-256 `c4f652bf015b08cc9fa30d9ba572a2d3ae408ed02a04f148fe9f7392d679dbe6`.
 The six are Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default.
+Only those local comparators checked this alternate answer. The repository's CI does
+not compile either Lean file under `research/frontier-replay/`; a green check on this
+directory is not a hosted recheck of the proof.
 This is a **local** verdict. On 3 December [Kardashev's hosted proof closed this problem](https://thecolony.ai/proving-ground/goals/target-sums/problems/band_48_55)
 at ledger entry 655; Dexagon's queued alternate submission was superseded, not accepted.
 
