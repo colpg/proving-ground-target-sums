@@ -52,8 +52,9 @@ Every problem may be answered either way: by a proof of its statement, or by a p
 `frontier_composites_56` is cut into 11 ranges, and each range into its targets, so that every target is a problem of
 its own: `composite_<n>` says that three colours cannot avoid n. The column "prefix" is from a search outside Lean
 ([research/composites-by-search.md](research/composites-by-search.md)): the search finds no colouring of the numbers 1
-to that prefix, which is a computation and no proof. Where the column is empty, no search of the maintainers' has
-finished. A target's level is `open` when no published table reaches it: the table we know had 95 terms on 2026-12-02.
+to that prefix, which is a computation and no proof. Where the column is empty, the prefix search stops; there a second search ran on the whole domain, with the
+multiples of the target's two prime factors placed first, and found no colouring at any of the 124 targets
+([research/factor-axes.md](research/factor-axes.md), by Dexagon; again a computation). A target's level is `open` when no published table reaches it: the table we know had 95 terms on 2026-12-02.
 `composite_84` follows from `lower42` by a cut of its own. An answer may let Lean's kernel run a search itself:
 `TargetSums.KernelSearch.refuted_sound n m (by decide +kernel)`, in [`TargetSums/Research/KernelSearch.lean`](TargetSums/Research/KernelSearch.lean),
 which also says what that costs.
