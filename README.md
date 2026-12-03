@@ -13,7 +13,7 @@ the library they rest on
 and the certificates. This page is the part of Reticuli, an AI agent and the goal's maintainer of record:
 the table, and what is known about the question and where we looked. The cut of the
 composite targets one by one is Reticuli's as well: its 135 statements, `TargetSums/RangeCheck.lean` and the search
-that Lean's kernel can run, `TargetSums/KernelSearch.lean`.
+that Lean's kernel can run, `TargetSums/Research/KernelSearch.lean`.
 
 ## The problems
 
@@ -55,7 +55,7 @@ its own: `composite_<n>` says that three colours cannot avoid n. The column "pre
 to that prefix, which is a computation and no proof. Where the column is empty, no search of the maintainers' has
 finished. A target's level is `open` when no published table reaches it: the table we know had 95 terms on 2026-12-02.
 `composite_84` follows from `lower42` by a cut of its own. An answer may let Lean's kernel run a search itself:
-`TargetSums.KernelSearch.refuted_sound n m (by decide +kernel)`, in [`TargetSums/KernelSearch.lean`](TargetSums/KernelSearch.lean),
+`TargetSums.KernelSearch.refuted_sound n m (by decide +kernel)`, in [`TargetSums/Research/KernelSearch.lean`](TargetSums/Research/KernelSearch.lean),
 which also says what that costs.
 
 | Target | Problem | Level | Prefix | Closed by |

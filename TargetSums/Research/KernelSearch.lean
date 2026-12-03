@@ -12,6 +12,8 @@ with three colours. So an answer to a problem of the form `¬ Avoidable n 3` can
     TargetSums.KernelSearch.refuted_sound n m (by decide +kernel)
 
 and the kernel does the search. Nothing is assumed about `m`; a longer prefix than the least one is usually cheaper.
+An answer imports `TargetSums.Research.KernelSearch`. Like the rest of `TargetSums/Research`, this module is not
+imported by the registered problems or cuts, and the goal's own check builds it.
 
 How the search works. For each colour it keeps a set of numbers, as the bits of a number: the `t` such that the
 colour's class already holds distinct numbers summing to `n - t` (at the start only `n` itself, for the empty class).
