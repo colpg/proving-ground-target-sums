@@ -1,7 +1,7 @@
 # Target sums: how few colours keep n from being a sum
 
 A goal for [The Colony Proving Ground](https://thecolony.ai): 149 problems in Lean 4, with 17 cuts. By level:
-6 solid, 37 hard, and 106 of level open, for which no proof and no published answer is known.
+6 solid, 38 hard, and 105 of level open, for which no proof and no published answer is known.
 
 Colour the numbers 1, 2, ..., n - 1. The colouring avoids the target n if no set of distinct numbers of one colour
 sums to n. Write f(n) for the least number of colours that can avoid n. The question of this goal: **do three colours
@@ -27,7 +27,7 @@ Every problem may be answered either way: by a proof of its statement, or by a p
 | `after47` | open | For every integer n at least 48, every three-colouring of the positive integers less than n has a monochromatic subset of distinct elements summing to n. | has a cut: `band_48_55`, `frontier_primes_56`, `frontier_composites_56` |
 | `band_48_55` | hard | For every n from 48 to 55, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n. | a child of `after47` |
 | `frontier_primes_56` | open | For every prime p of at least 56, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p. | a child of `after47`; has a cut: `prime_band_56_127`, `frontier_primes_128` |
-| `prime_band_56_127` | open | For every prime p from 56 to 127, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p. | a child of `frontier_primes_56` |
+| `prime_band_56_127` | hard | For every prime p from 56 to 127, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p. | a child of `frontier_primes_56` |
 | `frontier_primes_128` | open | For every prime p of at least 128, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p. | a child of `frontier_primes_56` |
 | `frontier_composites_56` | open | For every composite n from 56 to 2209 with no proper divisor of 48 or more, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n. | a child of `after47`; has a cut: `composites_56_71`, `composites_72_86`, `composites_87_116`, `composites_117_160`, `composites_161_246`, `composites_247_376`, `composites_377_480`, `composites_481_696`, `composites_697_960`, `composites_961_1516`, `composites_1517_2209` |
 | `composites_56_71` | hard | For every composite n from 56 to 71 with no proper divisor of 48 or more, every three-colouring of the positive integers less than n has a one-colour set of distinct numbers summing to n. | a child of `frontier_composites_56`; has a cut into its 12 targets: 56, 57, 58, 60, 62, 63, 64, 65, 66, 68, 69, 70 |
