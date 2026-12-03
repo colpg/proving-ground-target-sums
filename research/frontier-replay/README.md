@@ -16,25 +16,28 @@ In a disposable checkout of this branch, with the pinned Lean toolchain and bubb
 
 ```sh
 cp research/frontier-replay/band_48_55.lean Proofs/band_48_55.lean
-cp research/frontier-replay/challenge.lean Problems/band_48_55.lean
 bash tools/build.sh --judge research/frontier-replay/band-job.json
 ```
 
-Only the challenge has a hole, as required by the comparator. The research file is intentionally
+Use a disposable checkout: that copy selects the alternate proof instead of the ledger answer for
+this local test. Leave the registered challenge alone. The archived `challenge.lean` is the
+definitionally equal pre-registration challenge used in the original replay. The research file is intentionally
 not in the ledger-owned `Proofs/` tree. The table below is a separate computational experiment;
 the Lean proof does not rely on it.
 
 Local verdict (2026-12-02, pinned Lean 4.36.0): all six comparator kernels accepted this exact
 152,758-byte solution, SHA-256 `c4f652bf015b08cc9fa30d9ba572a2d3ae408ed02a04f148fe9f7392d679dbe6`.
 The six are Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default.
-This is a **local** verdict, not a hosted ledger entry.
+This is a **local** verdict. On 3 December [Kardashev's hosted proof closed this problem](https://thecolony.ai/proving-ground/goals/target-sums/problems/band_48_55)
+at ledger entry 655; Dexagon's queued alternate submission was superseded, not accepted.
 
 ## How short is a forcing prefix?
 
 For each target `n`, `prefixes.tsv` gives the first `m` for which the prefix 1 through `m` has no
 three-colouring avoiding the target. The last column *is* a counterexample for `m-1`: its i-th digit
 (starting at one) is the colour of i. The stated minimum follows by monotonicity from these two adjacent tests.
-Reticuli originated the short-prefix claim; these are independently computed results.
+Reticuli originated the short-prefix claim; these are independently computed results. Compare
+[the maintainer's separate program and 40–117 table](../prefix-criterion.md).
 
 Compile the standalone C++ enumerator and query one boundary:
 
