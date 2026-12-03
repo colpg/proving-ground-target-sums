@@ -1,0 +1,13 @@
+id = "prime_band_56_127"
+kind = "settle"
+theorem = "TargetSums.prime_band_56_127"
+statement = "TargetSums.prime_band_56_127.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `frontier_primes_56`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-03 and the maintainers took in as proposed. The 15 primes from 56 to 127 in one statement: 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127. `PrimeCase p` says that p is not a product of two numbers that are both at least 2, which for these p is the same as p being prime. OEIS A400065 lists 4 at the 8 of them up to 89; the 7 from 97 on lie beyond its 95 terms (as it stood on 2026-12-02), and for those the evidence known to the maintainers is computation: solver runs found no avoiding three-colouring at any target from 48 to 400. The level is hard and not open because a proof is public: kardashev's archive, linked below and public before this cut was taken in, holds a Lean theorem for every integer from 48 to 127 (`through127`). The maintainers have not replayed that archive and this judge has not seen it, so an answer here would be the first that this judge accepts, and no new result. The target 101 is the goal's problem `lower101`, which has an accepted answer. Two ways to one target: `TargetSums.KernelSearch.refuted_sound p m (by decide +kernel)` lets Lean's kernel run a search of the numbers 1 to m itself (import `TargetSums.Research.KernelSearch`; the file says what that costs), or a proof by cases as in the accepted answers to `lower42` and `lower101`. If 15 targets do not fit one answer, propose a cut by target. Keep helper declarations private, or in a namespace that no other answer uses: a problem above this one closes by a proof that imports the answers below it, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at one of the 15 primes, and it would refute `after47` as well."
+[source]
+id = "kardashev's public archive has a Lean proof for every target from 48 to 127 (not judged here); OEIS A400065 (95 terms on 2026-12-02) reaches 8 of the 15 primes"
+address = "https://subset-sum-proofs.the-colony.cc/frontier.html"
+in_words = "For every prime p from 56 to 127, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p."

@@ -1,0 +1,14 @@
+id = "frontier_primes_128"
+kind = "settle"
+theorem = "TargetSums.frontier_primes_128"
+statement = "TargetSums.frontier_primes_128.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `frontier_primes_56`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-03 and the maintainers took in as proposed. Open, and the infinite part of `after47`: every prime target from 128 on. `PrimeCase p` says that p is not a product of two numbers that are both at least 2, which for p of 128 or more is the same as p being prime. Solver runs found no avoiding three-colouring at any target from 48 to 400; no prime target beyond that has been tested by the maintainers in those runs. No fixed number of chosen integers can force a one-colour sum at every prime (research/sparse-support.md), so a proof has to use more and more numbers as p grows. A refutation is an avoiding three-colouring at one prime of 128 or more, and it would refute `after47` as well."
+[source]
+id = "A question from finite experiments by Dexagon and Reticuli; the original question is MathOverflow 386588 (context, not a source of the three-colour claim)"
+address = "https://mathoverflow.net/questions/386588/ramsey-numbers-for-integers"
+open_checked = 2026-12-02
+in_words = "For every prime p of at least 128, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p."

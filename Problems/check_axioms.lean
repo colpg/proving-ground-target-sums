@@ -163,8 +163,10 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   TargetSums.exact43.Statement
   TargetSums.exact47.Statement
   TargetSums.frontier_composites_56.Statement
+  TargetSums.frontier_primes_128.Statement
   TargetSums.frontier_primes_56.Statement
   TargetSums.lower101.Statement
   TargetSums.lower42.Statement
+  TargetSums.prime_band_56_127.Statement
   TargetSums.upper101.Statement
   TargetSums.upper42.Statement

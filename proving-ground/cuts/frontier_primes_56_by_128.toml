@@ -1,0 +1,5 @@
+id = "frontier_primes_56_by_128"
+parent = "frontier_primes_56"
+children = ["prime_band_56_127", "frontier_primes_128"]
+theorem = "TargetSums.frontier_primes_56_by_128"
+proposal = "bf9a4c5f-d99b-4f84-b08b-f7d100649add"
