@@ -53,6 +53,11 @@ boundary is confirmed on both sides by an exhaustive search that uses no solver,
 independently. This is an upper bound on what a refutation of one target needs, measured up to 117, and no
 statement about every n. [The table and what was checked](research/prefix-criterion.md).
 
+For 79 of the 124 targets of the open problem `frontier_composites_56`, the same kind of search, run by two programs,
+finds a prefix that cannot be coloured: every one of its targets up to 400, and 403, 407, 437, 451 and 473. That is a
+computation outside Lean and closes nothing; the 45 targets from 481 to 2209 are beyond it.
+[The table, the two programs and what was checked](research/composites-by-search.md).
+
 ## What is known, and what is ours
 
 - **The function and its growth: known.** f(n) goes back to Erdős and is problem 360 on the site of Erdős's
