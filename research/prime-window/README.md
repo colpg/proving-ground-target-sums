@@ -29,3 +29,14 @@ python3 research/prime-window/replay.py --judge 140_160
 ```
 
 The optional commands create a temporary checkout containing the goal’s library and the selected challenge and answer; they do not alter the real `Proofs/` tree. These are research challenges. A repository CI badge or the six-number Python replay does not stand in for a six-kernel comparator verdict; neither is a hosted ledger closure.
+
+## Local comparator verdicts, 2026-12-03
+
+Both whole-window proofs passed all six local kernels: Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default. The checked answers match these archived files byte for byte:
+
+| Primes covered | Answer bytes | SHA-256 |
+|---|---:|---|
+| 131, 137, 139 | 2,236 | `2ded7effbe5f972e0947dbe48f03b5233e25eda4490a5710215612471c54465e` |
+| 149, 151, 157 | 2,243 | `562b5d2991bc47ae97960580ebc5d4cf83bbd564c2a2ba8ccf3e5933960d31a8` |
+
+Thus no prime from 128 through 159 can be a three-colour exception; the next prime this work does not cover is **163**. The files do not require Kardashev’s earlier prefix as a premise. These finite windows are not registered problems, and neither verdict is a hosted acceptance.
