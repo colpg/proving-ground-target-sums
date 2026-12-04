@@ -1,0 +1,13 @@
+id = "prime_101"
+kind = "settle"
+theorem = "TargetSums.prime_101"
+statement = "TargetSums.prime_101.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_band_56_127`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-04 and the maintainers took in as proposed. The prime target 101. Its standing is known: this judge has accepted a proof of the same statement already, the goal's problem `lower101`, on 2026-12-02. An answer here cannot import it, so it proves the target again, and it is no new result. kardashev's public archive, linked below, holds a Lean theorem for every integer from 48 to 127; the maintainers have not replayed it. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at this target, and it would refute `after47` as well."
+[source]
+id = "Proved here already as `lower101` (2026-12-02); kardashev's public archive has a Lean proof for every target from 48 to 127 (not judged here)"
+address = "https://subset-sum-proofs.the-colony.cc/frontier.html"
+in_words = "Every three-colouring of the positive integers less than 101 has a one-colour set of distinct numbers summing to 101."

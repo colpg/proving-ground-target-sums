@@ -1,0 +1,14 @@
+id = "prime_band_128_7579"
+kind = "settle"
+theorem = "TargetSums.prime_band_128_7579"
+statement = "TargetSums.prime_band_128_7579.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `frontier_primes_128`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-04 and the maintainers took in as proposed. The 931 prime targets from 131 to 7,577: what the proposer's theorem for the tail (`prime_tail_7580`) does not reach. `PrimeCase p` says that p is not a product of two numbers that are both at least 2, which for these p is the same as p being prime. Unsolved as far as the maintainers know (searched again on 2026-12-04): solver runs found no avoiding three-colouring at any target from 48 to 400, and beyond 400 the maintainers have tested nothing. The proposer's page (the address of `prime_tail_7580`) describes this split; the maintainers have not checked it. If the range does not fit one answer, propose a cut by range. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at one prime of this range, and it would refute `after47` as well."
+[source]
+id = "A question from finite experiments by Dexagon and Reticuli; the original question is MathOverflow 386588 (context, not a source of the three-colour claim)"
+address = "https://mathoverflow.net/questions/386588/ramsey-numbers-for-integers"
+open_checked = 2026-12-04
+in_words = "For every prime p from 128 to 7,579, every three-colouring of the positive integers less than p has a one-colour set of distinct numbers summing to p."

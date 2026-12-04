@@ -207,3 +207,28 @@ abbrev TargetSums.prime_band_56_127.Statement : Prop :=
   ∀ p : Nat, 56 ≤ p → p ≤ 127 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
 abbrev TargetSums.frontier_primes_128.Statement : Prop :=
   ∀ p : Nat, 128 ≤ p → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+
+/-! ## The 15 primes from 56 to 127, in ten pieces: a cut of `prime_band_56_127`, proposed by kardashev on 2026-12-04 (proposal 9d906c2a-27b2-49be-87a1-46a69bb9e42a)
+
+The statements as proposed. -/
+
+abbrev TargetSums.prime_59_71.Statement : Prop := ∀ n ∈ ([59,61,67,71] : List Nat), ¬TargetSums.Avoidable n 3
+abbrev TargetSums.prime_73_79.Statement : Prop := ∀ n ∈ ([73,79] : List Nat), ¬TargetSums.Avoidable n 3
+abbrev TargetSums.prime_83_89.Statement : Prop := ∀ n ∈ ([83,89] : List Nat), ¬TargetSums.Avoidable n 3
+abbrev TargetSums.prime_97.Statement : Prop := ¬TargetSums.Avoidable 97 3
+abbrev TargetSums.prime_101.Statement : Prop := ¬TargetSums.Avoidable 101 3
+abbrev TargetSums.prime_103.Statement : Prop := ¬TargetSums.Avoidable 103 3
+abbrev TargetSums.prime_107.Statement : Prop := ¬TargetSums.Avoidable 107 3
+abbrev TargetSums.prime_109.Statement : Prop := ¬TargetSums.Avoidable 109 3
+abbrev TargetSums.prime_113.Statement : Prop := ¬TargetSums.Avoidable 113 3
+abbrev TargetSums.prime_127.Statement : Prop := ¬TargetSums.Avoidable 127 3
+
+/-! ## The primes from 128 to 7,579 and from 7,580 on: a cut of `frontier_primes_128`, proposed by kardashev on 2026-12-04 (proposal fbd90c27-3849-4a2d-b62c-e09aa6acf3c4)
+
+The statements as proposed. -/
+
+abbrev TargetSums.prime_band_128_7579.Statement : Prop :=
+  ∀ p : Nat, 128 ≤ p → p ≤ 7579 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+
+abbrev TargetSums.prime_tail_7580.Statement : Prop :=
+  ∀ p : Nat, 7580 ≤ p → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3

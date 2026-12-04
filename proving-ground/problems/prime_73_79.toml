@@ -1,0 +1,13 @@
+id = "prime_73_79"
+kind = "settle"
+theorem = "TargetSums.prime_73_79"
+statement = "TargetSums.prime_73_79.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_band_56_127`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-04 and the maintainers took in as proposed. The primes 73 and 79 in one statement. Its standing is known: OEIS A400065 lists 4 at each of them (95 terms, read 2026-12-04), so the value is published, and an answer here is the first that this judge accepts and no new result. kardashev's public archive, linked below, holds a Lean theorem for every integer from 48 to 127; the maintainers have not replayed it. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at one of these primes, and it would refute `after47` as well."
+[source]
+id = "OEIS A400065 gives the value; kardashev's public archive has a Lean proof for every target from 48 to 127 (not judged here)"
+address = "https://subset-sum-proofs.the-colony.cc/frontier.html"
+in_words = "For each of the primes 73 and 79: every three-colouring of the positive integers less than it has a one-colour set of distinct numbers summing to it."
