@@ -1,0 +1,5 @@
+id = "prime_band_128_7579_by_6938_and_7021"
+parent = "prime_band_128_7579"
+children = ["prime_band_128_6937", "prime_band_6938_7020", "prime_band_7021_7579"]
+theorem = "TargetSums.prime_band_128_7579_by_6938_and_7021"
+proposal = "e3ce9145-0e2d-414d-9f47-773d67d8208b"

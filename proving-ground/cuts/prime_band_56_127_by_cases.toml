@@ -1,0 +1,5 @@
+id = "prime_band_56_127_by_cases"
+parent = "prime_band_56_127"
+children = ["prime_59_71", "prime_73_79", "prime_83_89", "prime_97", "prime_101", "prime_103", "prime_107", "prime_109", "prime_113", "prime_127"]
+theorem = "TargetSums.prime_band_56_127_by_cases"
+proposal = "9d906c2a-27b2-49be-87a1-46a69bb9e42a"
