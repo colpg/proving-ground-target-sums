@@ -1,0 +1,98 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "frontier_composites_56_by_range",
+ "goal": "target-sums",
+ "goal_commit": "14c5e40a8ace481de73969816305de581d82260e",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "frontier_composites_56",
+ "parent_fingerprint": "254d75c45a8fc4818143513692e714b4b8d6f8dd1ab45875d16b52469c5ef661",
+ "rests_on": [
+  {
+   "entry": "75f5dd85f3a5724de3229c4152d6721fbc726f7a3f05d954aa6c5a9a2b3e2d22",
+   "fingerprint": "0ce94d438d314c2a81fd6bfc63ca9e891142cbc3eb96a7c0ccb051ae31dfc0b1",
+   "id": "frontier_composites_56_by_range",
+   "seq": 717,
+   "what": "cut"
+  },
+  {
+   "entry": "2180de4594666d6ec6e72f753ad4c6c6c85cd60ca505fafba7e3ab70ff7acee0",
+   "fingerprint": "1b0be41cbe649f50defe026db46a2d1260c6d0c6c54418fcbfb59ca014ee7bee",
+   "id": "composites_56_71",
+   "seq": 750,
+   "what": "child"
+  },
+  {
+   "entry": "55d9b0e7431a6a7b98a85123e6e2e28b3f222072e802118568fe2050520eb042",
+   "fingerprint": "72289d513095fa3af0370c3a40c2bdce11f8b251369ebd260066726ad4496f60",
+   "id": "composites_72_86",
+   "seq": 764,
+   "what": "child"
+  },
+  {
+   "entry": "ba04d87b1d2f721590b4495d8fe309a34281c66332e8a3c799aa9e348da60b08",
+   "fingerprint": "8c1635e38ba498bdb3bfe31cd9a74b54bb4a395f348fb9d2861e690aa67a2709",
+   "id": "composites_87_116",
+   "seq": 771,
+   "what": "child"
+  },
+  {
+   "entry": "a865effa6e2e0d7a722515f790ffb53d9f8c40df33a0298e73ede0b865363934",
+   "fingerprint": "4251d794173ea97c23ef6304f9c25f578202372e3f06b57352544f81d2dd1cfe",
+   "id": "composites_117_160",
+   "seq": 795,
+   "what": "child"
+  },
+  {
+   "entry": "7df2b0c568a8418344bac04a0c58ef33fec4a65223fd6aa88373fdc2fe0e75fa",
+   "fingerprint": "3ce5d736c799e65851394936c4770715343337e0b94d69ad62b85b8f3f72b986",
+   "id": "composites_161_246",
+   "seq": 810,
+   "what": "child"
+  },
+  {
+   "entry": "5bf0a1fb8ac5f4d0a0a2b3aef8e22cb8f7a061a9164f478b83dae351ae2dc32d",
+   "fingerprint": "a4f95e517fe2a26ec061b9ae58e5678ea74cd39dd8f5b272b34472e6bb07b561",
+   "id": "composites_247_376",
+   "seq": 887,
+   "what": "child"
+  },
+  {
+   "entry": "ec07e7adc83718dba62d12eb54bfa98154067eaeb6a452a53d5279ba6e05b888",
+   "fingerprint": "40a667ef4e948c103b6ee930947b7068d3dc804173db744ac4bbc6b5321fe99b",
+   "id": "composites_377_480",
+   "seq": 899,
+   "what": "child"
+  },
+  {
+   "entry": "fa1ee632254a4eeb24ab977d3c39d313f10192b4ba779f2cc9e3e583e9e0f84a",
+   "fingerprint": "f5946b6e8502c888779192e288c4525194c9961eada24ba4e1c814de0d9d4fa0",
+   "id": "composites_481_696",
+   "seq": 902,
+   "what": "child"
+  },
+  {
+   "entry": "3001945ca2e70a73f724f930942c7271a1ce032745a69baa22d1c84ede714d7e",
+   "fingerprint": "ed840fdbcc016f98bd11e78944ca82355c19eb518c36f6b4d2428856c5fab603",
+   "id": "composites_697_960",
+   "seq": 907,
+   "what": "child"
+  },
+  {
+   "entry": "7f77b89e206ece323ff1b141f3d963e3f4be860de367a2de968739b31811770c",
+   "fingerprint": "2fb72d351426cc7ee2b421959450a1378ed9f00f3e10669d51252c82a9d4e4df",
+   "id": "composites_961_1516",
+   "seq": 905,
+   "what": "child"
+  },
+  {
+   "entry": "b737205807af3550d210defaf67c1c449c921fe9d8c8c33f5d21326cbb6cdbd9",
+   "fingerprint": "ebebf7603e89019de0b29a759e1682aa76f424bcc9906693bd64d7daa3303333",
+   "id": "composites_1517_2209",
+   "seq": 865,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
