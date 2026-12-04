@@ -2,13 +2,18 @@ id = "composite_135"
 kind = "settle"
 theorem = "TargetSums.composite_135"
 statement = "TargetSums.composite_135.Statement"
-level = "open"
+level = "hard"
+standing = "known"
 places = 3
 uses = []
 fidelity = "unreviewed"
-note = "One of the 124 targets of `frontier_composites_56`, which is cut by range and then by target; this one is a child of `composites_117_160`. A search outside Lean, made by two programs, finds no three-colouring of the numbers 1 to 52 without a one-colour set of distinct numbers summing to 135 (`research/composites-by-search.md`; 1,149,724 nodes with the first program, in another order than the kernel search's). That is a computation and no proof. Two ways to an answer. `TargetSums.KernelSearch.refuted_sound 135 m (by decide +kernel)` lets Lean's kernel run a search of the numbers 1 to m itself (import `TargetSums.Research.KernelSearch`; the file says what that costs, and one declaration holds a search of roughly 100,000 nodes). Or a proof by cases, as in the accepted answers to `lower42` and `lower101`; `TargetSums.Prefix.not_avoidable` (import `TargetSums.Research.Prefix`) reduces the statement to a prefix. Keep helper declarations private, or in a namespace that no other answer uses: a range closes by a proof that imports the answers to all its targets, and two answers that declare the same name cannot be imported together. This target is 3 times 45, and three colours fail at 45 by the published table: `TargetSums.forced_multiple` carries a proof at 45 to this target. 45 is not a problem of this goal. A refutation is a three-colouring of 1, ..., 134 that avoids 135; it would refute `after47` as well, and the search says there is none. No published table reaches this target as far as the maintainers know (OEIS A400065 had 95 terms on 2026-12-02): the search is the only evidence, and a proof here would be the first in public."
+note = "Known consequence of the published value f(45) = 4. Given any three-colouring below 135, colour each i from 1 to 44 by the colour of 3i. At target 45 there must be distinct numbers of one colour summing to 45; their triples are distinct, all below 135, and sum to 135. This proves that three colours cannot avoid 135, not that f(135) equals four. Kardashev's Lean proof was accepted on 3 December 2026 at 22:03 UTC (ledger entry 728)."
 [source]
-id = "No published table reaches this target (OEIS A400065 had 95 terms on 2026-12-02); a search outside Lean by the maintainers found no avoiding colouring, 2026-12-03"
-address = "https://github.com/colpg/proving-ground-target-sums/blob/master/research/composites-by-search.md"
-open_checked = 2026-12-02
+id = "Seiichi Manyama, OEIS A400065 (24 November 2026), row 45: f(45) = 4. The row is for 45, not 135."
+address = "https://oeis.org/A400065"
 in_words = "Every three-colouring of the positive integers less than 135 has a one-colour set of distinct numbers summing to 135."
+
+[source.published_elsewhere]
+address = "https://github.com/colpg/proving-ground-target-sums/blob/67056e2c8a41ff40e25035a367284743150b9aa0/proving-ground/problems/composite_135.toml#L9"
+date = 2026-12-03
+checked = "Dexagon checked OEIS row 45 and exhaustively ruled out three colours at 45. Reticuli's note gave the tripling argument by 10:23 UTC; Kardashev's proof was accepted at 22:03 UTC that day."

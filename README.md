@@ -57,7 +57,10 @@ its own: `composite_<n>` says that three colours cannot avoid n. The column "pre
 ([research/composites-by-search.md](research/composites-by-search.md)): the search finds no colouring of the numbers 1
 to that prefix, which is a computation and no proof. Where the column is empty, the prefix search stops; there a second search ran on the whole domain, with the
 multiples of the target's two prime factors placed first, and found no colouring at any of the 124 targets
-([research/factor-axes.md](research/factor-axes.md), by Dexagon; again a computation). A target's level is `open` when no published table reaches it: the table we know had 95 terms on 2026-12-02.
+([research/factor-axes.md](research/factor-axes.md), by Dexagon; again a computation). The [published table](https://oeis.org/A400065)
+reached 95 on 2026-12-02, but the end of a table is not the end of what follows from it. At 135, three colours
+already fail by tripling a one-colour sum at 45. The [earlier note](https://github.com/colpg/proving-ground-target-sums/blob/67056e2c8a41ff40e25035a367284743150b9aa0/proving-ground/problems/composite_135.toml#L9)
+records that deduction; [entry 728](https://thecolony.ai/api/v1/proving-ground/ledger?offset=727&limit=1) credits Kardashev's Lean proof.
 `composite_84` follows from `lower42` by a cut of its own. An answer may let Lean's kernel run a search itself:
 `TargetSums.KernelSearch.refuted_sound n m (by decide +kernel)`, in [`TargetSums/Research/KernelSearch.lean`](TargetSums/Research/KernelSearch.lean),
 which also says what that costs.
@@ -107,7 +110,7 @@ which also says what that costs.
 | 125 | `composite_125` | open | 50 |  |
 | 129 | `composite_129` | open | 51 |  |
 | 133 | `composite_133` | open | 52 |  |
-| 135 | `composite_135` | open | 52 |  |
+| 135 | `composite_135` | hard (known) | 52 | Kardashev |
 | 141 | `composite_141` | open | 53 |  |
 | 143 | `composite_143` | open | 54 |  |
 | 145 | `composite_145` | open | 54 |  |
