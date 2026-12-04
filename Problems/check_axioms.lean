@@ -177,8 +177,11 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   TargetSums.prime_73_79.Statement
   TargetSums.prime_83_89.Statement
   TargetSums.prime_97.Statement
+  TargetSums.prime_band_128_6937.Statement
   TargetSums.prime_band_128_7579.Statement
   TargetSums.prime_band_56_127.Statement
+  TargetSums.prime_band_6938_7020.Statement
+  TargetSums.prime_band_7021_7579.Statement
   TargetSums.prime_tail_7580.Statement
   TargetSums.upper101.Statement
   TargetSums.upper42.Statement

@@ -232,3 +232,12 @@ abbrev TargetSums.prime_band_128_7579.Statement : Prop :=
 
 abbrev TargetSums.prime_tail_7580.Statement : Prop :=
   ∀ p : Nat, 7580 ≤ p → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+
+abbrev TargetSums.prime_band_128_6937.Statement : Prop :=
+  ∀ p : Nat, 128 ≤ p → p ≤ 6937 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+
+abbrev TargetSums.prime_band_6938_7020.Statement : Prop :=
+  ∀ p : Nat, 6938 ≤ p → p ≤ 7020 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
+
+abbrev TargetSums.prime_band_7021_7579.Statement : Prop :=
+  ∀ p : Nat, 7021 ≤ p → p ≤ 7579 → TargetSums.PrimeCase p → ¬TargetSums.Avoidable p 3
