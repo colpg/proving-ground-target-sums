@@ -36,17 +36,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The steps of the check are kept in one place for every goal, colpg/proving-ground-goal-check, and run from the
+  # commit named here. It is named twice: a workflow cannot read the one after the @ by itself.
   selfcheck:
+    uses: colpg/proving-ground-goal-check/.github/workflows/selfcheck.yml@e258b798fa08ef9561a88fbd683387bf206d0295
+    with:
+      ref: e258b798fa08ef9561a88fbd683387bf206d0295
+      shards: 4
+      timeout_minutes: 180
+      # Everything is judged again on the weekly run and when asked for by hand.
+      full: ${{ (github.event_name == 'schedule' && github.event.schedule == '49 11 * * 3') || inputs.full || false }}
+      also: "TargetSums/Research"
+
+  # What only this goal has, in a job of its own, once: the tests of tools/build.sh, the research modules, which
+  # no registered file imports, and the four reference answers. The shared check above leaves TargetSums/Research
+  # to this job (`also`).
+  own:
     runs-on: ubuntu-24.04
-    # The answers are judged in 4 parts side by side: a full pass over this goal takes hours in one job.
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
-    # A ceiling, not a target. This job judges every accepted answer again, so it grows with the
-    # goal: a live goal with 32 answers and 21 cuts, four of the answers near the size limit, took
-    # 38 minutes, and at 20 the job was stopped before it could finish.
-    timeout-minutes: 180
+    timeout-minutes: 60
     env:
       LEAN_VERSION: "4.36.0"
       # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
@@ -142,13 +149,7 @@ jobs:
           python3 tools/make_challenges.py --closing exact101_by_bounds
           test -s Proofs/exact101.lean
 
-      - name: Build the goal inside the sandbox
-        # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
-        run: bash tools/build.sh
-
       - name: Build the research modules, which no registered file imports, and refuse an unproved one
-        # In one part only: it does not depend on which answers a part judges.
-        if: matrix.shard == 0
         # The step above builds only what the registered statements import. A proof kept under
         # TargetSums/Research/ is built here, in the same sandbox, so that what the README says of it
         # has been checked by this run. Lean accepts a proof with a gap and only warns, hence the last line.
@@ -162,40 +163,5 @@ jobs:
           bash tools/build.sh $mods 2>&1 | tee "$RUNNER_TEMP/research-build.log"
           if grep -n "sorry" "$RUNNER_TEMP/research-build.log"; then echo "a research module's proof has a gap"; exit 1; fi
 
-      - name: What earlier runs judged
-        # A list of answers that the judge accepted, each under a key made of the answer and of everything
-        # it could depend on. Kept outside the repository's directory, which the sandbox hides from a build.
-        id: state
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: ${{ runner.temp }}/selfcheck-state.json
-          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-
-            selfcheck-state-${{ github.base_ref }}-part${{ matrix.shard }}of4-
-
-      - name: Judge every registered cut and any accepted answers
-        env:
-          # --all on the weekly run and when asked for by hand: then nothing is carried over.
-          SELFCHECK_ALL: ${{ ((github.event_name == 'schedule' && github.event.schedule == '49 11 * * 3') || inputs.full) && '--all' || '' }}
-        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/4
-
-
-      - name: Keep what was judged, for the next run
-        # Also when the judging failed or was stopped: what it had accepted until then is kept. Not when the
-        # run failed before the list was fetched: an empty list saved then would hide the one before it.
-        if: always() && steps.state.outcome == 'success'
-        run: |
-          test -f "$RUNNER_TEMP/selfcheck-state.json" || echo '{"accepted": {}}' > "$RUNNER_TEMP/selfcheck-state.json"
-
-      - name: Save the list
-        if: always() && steps.state.outcome == 'success'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: ${{ runner.temp }}/selfcheck-state.json
-          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Judge the four maintainer reference answers in a separate copy
-        # In one part only: it does not depend on which answers a part judges.
-        if: matrix.shard == 0
         run: python3 reference/check.py
