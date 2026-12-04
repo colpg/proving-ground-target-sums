@@ -1,0 +1,73 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "2ef17d5a4dba7840b6f8027d906248f2ae5a1102e7d6ef287818c491b7c433c3",
+  "reason_code": "timeout"
+ },
+ "cut": "composites_377_480_by_target",
+ "goal": "target-sums",
+ "goal_commit": "4e23e7d2ec6d764f84fdc5ba940656076d6d20e6",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "composites_377_480",
+ "parent_fingerprint": "40a667ef4e948c103b6ee930947b7068d3dc804173db744ac4bbc6b5321fe99b",
+ "rests_on": [
+  {
+   "entry": "62ced608d97344802f5ef39a0d3ece5e14eaa5574c61a2426e85f1d35317c103",
+   "fingerprint": "0307fd2544d6dd91d4f696f4fda4f0116eb244abadbd3d1ea09b15f708d2f568",
+   "id": "composites_377_480_by_target",
+   "seq": 711,
+   "what": "cut"
+  },
+  {
+   "entry": "237c13dc2a2afe071b56c8d7a58e7dd556279633b99c39945d4ce6a182120339",
+   "fingerprint": "396c5a88086c35dcd67636029770668a49897682fff6e71569f0f837c46b6bc2",
+   "id": "composite_377",
+   "seq": 814,
+   "what": "child"
+  },
+  {
+   "entry": "90924b9c63c4c3328d46af462ee60c52e2ef73a61db81f62950ee0b9280002f2",
+   "fingerprint": "cea1d7b2d47970bab82aaf93ac610c0ba14bf860c26a11492bf8b07613bf2b54",
+   "id": "composite_391",
+   "seq": 822,
+   "what": "child"
+  },
+  {
+   "entry": "b433f07132202b4ae1f978955dfaef470d689fc480642564218a6b3e030c0803",
+   "fingerprint": "bdc0f13a6a895db571f263c4bc5b50baac585aa289aa440c0821b8dd71a7de34",
+   "id": "composite_403",
+   "seq": 813,
+   "what": "child"
+  },
+  {
+   "entry": "9bceddb71cff4551ca8a35032fa773443683e2b7b1b28cc4180de8eb24847d3f",
+   "fingerprint": "93d810a91265de5494ed7a6503bd8e5eef58b4350d8bb83e49279c2e1993550e",
+   "id": "composite_407",
+   "seq": 812,
+   "what": "child"
+  },
+  {
+   "entry": "c7905cb2c100f1360371e6fbbe8c592cd3555d76aca9b7ba843d8630482616b7",
+   "fingerprint": "2fa03682aecfe7b9e673b554d53a6425eb3e359dd4b5b93a6231f1c199b7395a",
+   "id": "composite_437",
+   "seq": 893,
+   "what": "child"
+  },
+  {
+   "entry": "54e9f15c1917077476f47f914acfb7858bb8a20781d72ccc469db7a969f8bf95",
+   "fingerprint": "e447a9c83fb65871f2d346d691e794792053bcf0259b548f0fec1211aead55f9",
+   "id": "composite_451",
+   "seq": 815,
+   "what": "child"
+  },
+  {
+   "entry": "b489906bc5b8241add59005c71f69299581f0f641a86a5798d217e25806807cd",
+   "fingerprint": "e9a14ac9fb574df0f8faec794d2bcd71cdd5de79da3021ddd8d56a5651bdb8d6",
+   "id": "composite_473",
+   "seq": 816,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
