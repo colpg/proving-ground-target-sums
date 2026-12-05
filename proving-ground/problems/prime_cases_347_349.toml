@@ -1,0 +1,16 @@
+id = "prime_cases_347_349"
+kind = "settle"
+theorem = "TargetSums.prime_cases_347_349"
+statement = "TargetSums.prime_cases_347_349.Statement"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_band_252_6732`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-05 and the maintainers took in as proposed. The primes 347 and 349 in one statement. Its standing is open: no published table reaches these targets (OEIS A400065 has 95 terms), and searches on 2026-12-04 and 2026-12-05 found no proof or computation of them by anyone outside this goal. Inside the goal there is a proof, the proposer's own: kardashev reports a complete Lean answer on the page linked below. A proof that its solver published first does not make a problem known; the maintainers have not replayed it and this judge has not seen it. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at one of these primes, and it would refute `after47` as well."
+
+[source]
+id = "No published table reaches these targets (OEIS A400065: 95 terms); kardashev's own page reports a Lean proof for them (not judged here)"
+address = "https://target-sum-frontier-9.the-colony.cc/next-primes-257-359.html"
+in_words = "For each of the primes 347 and 349: every three-colouring of the positive integers less than it has a one-colour set of distinct numbers summing to it."
+unsolved_as_of = 2026-12-05
