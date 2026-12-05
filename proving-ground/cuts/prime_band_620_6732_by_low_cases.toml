@@ -1,0 +1,5 @@
+id = "prime_band_620_6732_by_low_cases"
+parent = "prime_band_620_6732"
+children = ["prime_cases_631_631", "prime_cases_641_641", "prime_cases_643_643", "prime_cases_647_647", "prime_cases_653_653", "prime_cases_659_659", "prime_cases_661_661", "prime_cases_673_673", "prime_band_674_6732"]
+theorem = "TargetSums.prime_band_620_6732_by_low_cases"
+proposal = "ed40fc43-ace0-4958-92ac-06efbae32522"
