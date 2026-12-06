@@ -1,0 +1,5 @@
+id = "prime_range_948_2052_by_low_cases"
+parent = "prime_range_948_2052"
+children = ["prime_cases_953_967", "prime_cases_971_977", "prime_cases_983_983", "prime_cases_991_991", "prime_cases_997_1009", "prime_cases_1013_1013", "prime_cases_1019_1019", "prime_cases_1021_1021", "prime_range_1022_1320", "prime_range_1321_1600", "prime_range_1601_1850", "prime_range_1851_2052"]
+theorem = "TargetSums.prime_range_948_2052_by_low_cases"
+proposal = "0559509b-f444-4e1d-a1ef-dbb431c2f502"

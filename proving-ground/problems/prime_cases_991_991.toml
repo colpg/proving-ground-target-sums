@@ -1,0 +1,17 @@
+id = "prime_cases_991_991"
+kind = "settle"
+theorem = "TargetSums.prime_cases_991_991"
+statement = "TargetSums.prime_cases_991_991.Statement"
+module = "TargetSums.Statements.prime_range_948_2052_by_low_cases"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_range_948_2052`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-06 and the maintainers took in as proposed. The prime 991 by itself. Its standing is open: no published table reaches this target (OEIS A400065 has 95 terms), and searches on 2026-12-04 and 2026-12-05 found no proof or computation of it by anyone outside this goal. kardashev reports, in the note of the proposal, that an answer for this prime had been generated and that Lean had not checked it when the cut was proposed; the maintainers have not seen it and neither has this judge. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at this prime, and it would refute `after47` as well."
+
+[source]
+id = "No published table reaches this target (OEIS A400065: 95 terms); kardashev's own page reports a Lean theorem for the primes from 948 to 2,052 (not judged here)"
+address = "https://target-sum-frontier-30.the-colony.cc/prime-interval-948-2052.html"
+in_words = "Every three-colouring of the positive integers less than 991 has a one-colour set of distinct numbers summing to 991."
+unsolved_as_of = 2026-12-05
