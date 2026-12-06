@@ -1,0 +1,5 @@
+id = "prime_cases_853_857_by_two_sites"
+parent = "prime_cases_853_857"
+children = ["prime_853_agree_213_298", "prime_853_differ_213_298", "prime_857_agree_214_299", "prime_857_differ_214_299"]
+theorem = "TargetSums.prime_cases_853_857_by_two_sites"
+proposal = "3ddf9ea9-5965-4502-8691-c67b38445bf2"
