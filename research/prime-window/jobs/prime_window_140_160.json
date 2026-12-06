@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Problems.prime_window_140_160",
+  "solution_module": "Proofs.prime_window_140_160",
+  "theorem_names": [
+    "DxPrimeWindow140To160.prime_window_140_160"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

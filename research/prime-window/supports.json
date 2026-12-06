@@ -1,0 +1,38 @@
+[
+  {
+    "target": 131,
+    "mask": "0x20050a067fffffffffffe",
+    "vertices": 57,
+    "nodes": 66455
+  },
+  {
+    "target": 137,
+    "mask": "0x20004803fffffffffffffe",
+    "vertices": 60,
+    "nodes": 65324
+  },
+  {
+    "target": 139,
+    "mask": "0x80a00057fffffffffffffe",
+    "vertices": 63,
+    "nodes": 70847
+  },
+  {
+    "target": 149,
+    "mask": "0x144000008bfffffffffffffe",
+    "vertices": 62,
+    "nodes": 85920
+  },
+  {
+    "target": 151,
+    "mask": "0x480200411ffffffffffffffe",
+    "vertices": 65,
+    "nodes": 77352
+  },
+  {
+    "target": 157,
+    "mask": "0x40021000dffffffffffffffe",
+    "vertices": 65,
+    "nodes": 78979
+  }
+]
