@@ -191,6 +191,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   TargetSums.prime_band_7021_7579.Statement
   TargetSums.prime_band_734_6732.Statement
   TargetSums.prime_band_788_6732.Statement
+  TargetSums.prime_band_840_6732.Statement
   TargetSums.prime_cases_131_151.Statement
   TargetSums.prime_cases_157_173.Statement
   TargetSums.prime_cases_179_191.Statement
@@ -255,6 +256,14 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   TargetSums.prime_cases_769_769.Statement
   TargetSums.prime_cases_773_773.Statement
   TargetSums.prime_cases_787_787.Statement
+  TargetSums.prime_cases_797_797.Statement
+  TargetSums.prime_cases_809_809.Statement
+  TargetSums.prime_cases_811_811.Statement
+  TargetSums.prime_cases_821_821.Statement
+  TargetSums.prime_cases_823_823.Statement
+  TargetSums.prime_cases_827_827.Statement
+  TargetSums.prime_cases_829_829.Statement
+  TargetSums.prime_cases_839_839.Statement
   TargetSums.prime_tail_7580.Statement
   TargetSums.upper101.Statement
   TargetSums.upper42.Statement
