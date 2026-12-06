@@ -1,0 +1,17 @@
+id = "prime_937_differ_234_327_second_334"
+kind = "settle"
+theorem = "TargetSums.prime_937_differ_234_327_second_334"
+statement = "TargetSums.prime_937_differ_234_327_second_334.Statement"
+module = "TargetSums.Statements.prime_cases_937_937_by_three_sites"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_cases_937_937`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-06 and the maintainers took in as proposed. The prime 937, for every three-colouring that gives 234 and 327 different colours and gives 334 the colour of 327. The other three pieces of this prime, `prime_937_agree_234_327`, `prime_937_differ_234_327_first_334`, `prime_937_differ_234_327_third_334`, take all the other colourings, so the four together say of 937 what the list said. The list was cut so that each case can have a check of the judge to itself. Its standing is open: no published table reaches this target (OEIS A400065 has 95 terms), and searches on 2026-12-04 and 2026-12-05 found no proof or computation of it by anyone outside this goal. kardashev reports, in the note of the proposal, a certificate for this case with 2,764 decision nodes that passed a replay in Lean on kardashev's side; the maintainers have not seen it and neither has this judge. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at this prime that gives 234 and 327 different colours and gives 334 the colour of 327, and it would refute `after47` as well."
+
+[source]
+id = "No published table reaches this target (OEIS A400065: 95 terms); the cut is kardashev's proposal through Proving Ground, which names no page of its own"
+address = "https://oeis.org/A400065"
+in_words = "Every three-colouring of the positive integers less than 937 that gives 234 and 327 different colours and gives 334 the colour of 327 has a one-colour set of distinct numbers summing to 937."
+unsolved_as_of = 2026-12-05
