@@ -1,0 +1,52 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "3d287441b0c9fd72da5b2d8ba177ee2d6c5702deaafcc5b56693d9cc5c523b33",
+  "reason_code": "timeout"
+ },
+ "cut": "prime_cases_937_937_by_three_sites",
+ "goal": "target-sums",
+ "goal_commit": "e60cf25038688cf367d7ef6b8328e209a8cf8c88",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "prime_cases_937_937",
+ "parent_fingerprint": "1e9c2c334f6ac9b47b848ce9efd20c7428a00837451b681a4dab4a5c63628e5f",
+ "rests_on": [
+  {
+   "entry": "2a65336404b9e3b8af69c9bea7e3ab5eb3a2442c69b243aedf99d2b6726409a8",
+   "fingerprint": "7822e7676dfd62524a60b38b5bc8084c0c0501422dab43bbd20fb596e7f12c2d",
+   "id": "prime_cases_937_937_by_three_sites",
+   "seq": 1158,
+   "what": "cut"
+  },
+  {
+   "entry": "14ca4e15381626f6c5013e3a5c89b3889e44c2774b5ff73bbd7e87254d003b0a",
+   "fingerprint": "41b7eb03631e89211b680d5445dfbcbf7a8d8ffeb3a65dce78bf914be527c492",
+   "id": "prime_937_agree_234_327",
+   "seq": 1162,
+   "what": "child"
+  },
+  {
+   "entry": "ac1596db086860c31a4e78dc85db883ae0e3096a446b63a391391fcf1581cd76",
+   "fingerprint": "49c6ec0370ec6a55691c3ca6069456dfa8da4d8eea5587757cbd2abc8751ea22",
+   "id": "prime_937_differ_234_327_first_334",
+   "seq": 1160,
+   "what": "child"
+  },
+  {
+   "entry": "6788484612ed5551a42e7c2045779177ff06abf0e88318e275327dd88a5d87f8",
+   "fingerprint": "0bb4c8bdb2ed2c5a44018ce52c7ceabc6d968ad9ac31d141e2c17f5896b75d12",
+   "id": "prime_937_differ_234_327_second_334",
+   "seq": 1159,
+   "what": "child"
+  },
+  {
+   "entry": "110ed6d7f4ce38f790c880b85b74963b9dd002a887916c19a88e6a4937f2cf64",
+   "fingerprint": "221baf29b4cdffba96905526bd15e73d613c83c507b5efeeca7662d3990f71fd",
+   "id": "prime_937_differ_234_327_third_334",
+   "seq": 1161,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
