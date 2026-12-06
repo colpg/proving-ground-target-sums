@@ -1,0 +1,45 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "acb9f1a7a75f1ddfe4019c8f1493fb173949fa2f9e3ac0e26d6028a25ffe01d5",
+  "reason_code": "timeout"
+ },
+ "cut": "prime_853_differ_213_298_by_site_305",
+ "goal": "target-sums",
+ "goal_commit": "a5d5bac62c0c3c725906bc1807a0996da7634633",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "prime_853_differ_213_298",
+ "parent_fingerprint": "2f8cfc49a916a8ace2eedd486ad784fe4147995c0f7d84932c2ad61bf229b08c",
+ "rests_on": [
+  {
+   "entry": "baf92f20879281ceb0c121f2853baba0a06efe1594134e2e4b3d280d40b64658",
+   "fingerprint": "cfc3abf4ab29db42e56d2e4c7cb52445909d28d0dfc621c9c5774fa433e7f4f0",
+   "id": "prime_853_differ_213_298_by_site_305",
+   "seq": 1167,
+   "what": "cut"
+  },
+  {
+   "entry": "11072394b1ef8718a19b8d0e58fbef254172cfa1b33a8aafb458948d3f17f999",
+   "fingerprint": "fbbdfb7c63c8574283de7365acf00ff366b41e3d39bf0a46b212ad2fd464e811",
+   "id": "prime_853_differ_213_298_first_305",
+   "seq": 1168,
+   "what": "child"
+  },
+  {
+   "entry": "a386081a42ab1199905998caecac9f79e714d0b42babf92f21b40ebc5f4ff7ae",
+   "fingerprint": "08dadcf74791fb1b3796d1903eec7910f0feca6dfedd15943c70aafbc9552b55",
+   "id": "prime_853_differ_213_298_second_305",
+   "seq": 1169,
+   "what": "child"
+  },
+  {
+   "entry": "5865bd960d55ca2abcab81cb0f3241b075797035ec7b4eb04bd89289653462c8",
+   "fingerprint": "5c1472e33798d2b6e71ad1d094e42bfdb47cfc3045f2c8192c6e21705ee6aa28",
+   "id": "prime_853_differ_213_298_third_305",
+   "seq": 1170,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
