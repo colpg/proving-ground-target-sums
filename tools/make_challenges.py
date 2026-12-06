@@ -12,6 +12,18 @@ challenge never needs the statement's text:
     Problems/cut_<cut>.lean   theorem <cut theorem> (h1 : <child 1 statement>) ... : <parent statement> := sorry
     Problems/check_axioms.lean  fails to build if a statement rests on an axiom the goal does not permit
 
+A challenge imports the module that declares its problem's statement. That is the goal's statements module, named
+in proving-ground/goal.toml, unless the problem's manifest names a `module` of its own: the statements module or
+a module below it. A cut's challenge imports the module of its parent and the modules of its children, each once,
+the parent's first and then in the children's order. Proving Ground's judge writes its challenges by the same rule.
+
+So the statements that a cut brought into the goal can stand in a file of their own, which only the challenges of
+that cut and of its children import. For such a goal the check of the axioms is split in the same way:
+Problems/check_axioms.lean names the statements of the problems with no `module`, and for each module that a
+manifest names there is Problems/check_axioms_<tail>.lean, where <tail> is the module's name after the statements
+module's, with `_` for each dot. A goal that takes in a cut with a module of its own then gains files, and no
+file it had is changed. A goal with no `module` in any manifest gets the files it got before, byte for byte.
+
 A statement that rests on an axiom outside the goal's list cannot be answered: every proof of it,
 and every refutation, rests on that axiom too and is refused. The commonest way to get one is a
 value that an outside source defines as `sorry` for the solver to supply. Such a challenge builds
@@ -73,6 +85,15 @@ def name(x, what):
     return x
 
 
+def module_of(stm, p, pid):
+    """The module that declares a problem's statement: the `module` its manifest names, or with none the goal's
+    statements module. One that is named must be the statements module or a Lean name below it."""
+    mod = p.get("module")
+    if mod is None: return stm
+    assert isinstance(mod, str) and NAME.fullmatch(mod) and (mod == stm or mod.startswith(stm + ".")), "%s.module is not %s or a Lean name below it: %r" % (pid, stm, mod)
+    return mod
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
     ap.add_argument("--check", action="store_true"); ap.add_argument("--closing"); ap.add_argument("--jobs")
@@ -84,23 +105,32 @@ def main():
     for pid, p in probs.items():
         assert ID.fullmatch(pid) and not pid.endswith("_neg") and not pid.startswith(("cut_", "check_")), "problem id %r" % pid
         assert p["kind"] in KINDS, "%s: kind %r" % (pid, p["kind"])
-        th, st = name(p["theorem"], pid + ".theorem"), name(p["statement"], pid + ".statement")
+        th, st, mod = name(p["theorem"], pid + ".theorem"), name(p["statement"], pid + ".statement"), module_of(stm, p, pid)
         for u in p.get("uses", []): assert u in probs, "%s uses an unknown problem %r" % (pid, u)
         src = HEAD % ("proving-ground/problems/%s.toml" % pid)
-        files["Problems/%s.lean" % pid] = "import %s\n%s\ntheorem %s : %s := sorry\n" % (stm, src, th, st)
+        files["Problems/%s.lean" % pid] = "import %s\n%s\ntheorem %s : %s := sorry\n" % (mod, src, th, st)
         if p["kind"] == "settle":
-            files["Problems/%s_neg.lean" % pid] = "import %s\n%s\ntheorem %s_neg : ¬ %s := sorry\n" % (stm, src, th, st)
+            files["Problems/%s_neg.lean" % pid] = "import %s\n%s\ntheorem %s_neg : ¬ %s := sorry\n" % (mod, src, th, st)
     for r in goal["roots"]: assert r in probs, "root %r is not a problem" % r
     for ax in axioms: name(ax, "a permitted axiom")
-    statements = sorted({p["statement"] for p in probs.values()})
-    if statements:
-        files["Problems/check_axioms.lean"] = CHECK % (
-            stm, HEAD % "proving-ground/goal.toml and every problem's manifest", ", ".join("``" + ax for ax in axioms), "\n".join("  " + st for st in statements))
+    # One check of the axioms for the statements module, and one for each module below it that a manifest names. A
+    # goal with no `module` in any manifest has the first alone, as before.
+    by_module = {}
+    for pid, p in probs.items(): by_module.setdefault(module_of(stm, p, pid), set()).add(p["statement"])
+    taken = {}
+    for mod in sorted(by_module):
+        rel = "Problems/check_axioms.lean" if mod == stm else "Problems/check_axioms_%s.lean" % mod[len(stm) + 1:].replace(".", "_")
+        assert rel not in taken, "the modules %s and %s would both have their check of the axioms in %s" % (taken.get(rel), mod, rel)
+        taken[rel] = mod
+        src = HEAD % ("proving-ground/goal.toml and every problem's manifest" if mod == stm else "proving-ground/goal.toml and the manifests of the problems whose module is %s" % mod)
+        files[rel] = CHECK % (mod, src, ", ".join("``" + ax for ax in axioms), "\n".join("  " + st for st in sorted(by_module[mod])))
     for cid, c in cuts.items():
         assert ID.fullmatch(cid) and c["parent"] in probs and c["children"], "cut %r" % cid
         hyps = " ".join("(h%d : %s)" % (i + 1, probs[k]["statement"]) for i, k in enumerate(c["children"]))
-        files["Problems/cut_%s.lean" % cid] = "import %s\n%s\ntheorem %s %s : %s := sorry\n" % (
-            stm, HEAD % ("proving-ground/cuts/%s.toml" % cid), name(c["theorem"], cid + ".theorem"), hyps, probs[c["parent"]]["statement"])
+        # The module of the parent first, then the children's in their order, each once: as the judge writes it.
+        mods = list(dict.fromkeys(module_of(stm, probs[k], k) for k in [c["parent"]] + list(c["children"])))
+        files["Problems/cut_%s.lean" % cid] = "%s\n%s\ntheorem %s %s : %s := sorry\n" % (
+            "\n".join("import " + m for m in mods), HEAD % ("proving-ground/cuts/%s.toml" % cid), name(c["theorem"], cid + ".theorem"), hyps, probs[c["parent"]]["statement"])
 
     if a.closing:
         c = cuts[a.closing]; parent = probs[c["parent"]]

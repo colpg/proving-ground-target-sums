@@ -138,6 +138,11 @@ jobs:
           chmod +x "$shim/bwrap"
           PATH="$shim:$PATH" bash tools/build.sh --check-sandbox
 
+      - name: Check what the challenge files import when a manifest names a module
+        # Without Lean: small goals made in a temporary directory, each with a copy of the tool. A cut adopted
+        # by a call brings its statements in a module of their own, and this is the test of how the tool reads one.
+        run: python3 tools/test_make_challenges.py
+
       - name: Check that a closing proof can be written where Proofs/ is not there yet
         # A goal ships with no Proofs/ directory: only the Proving Ground app commits there, and it
         # makes the directory with the first accepted answer. The tool must not need it.
