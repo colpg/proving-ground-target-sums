@@ -1,0 +1,5 @@
+id = "prime_853_differ_213_298_by_site_305"
+parent = "prime_853_differ_213_298"
+children = ["prime_853_differ_213_298_first_305", "prime_853_differ_213_298_second_305", "prime_853_differ_213_298_third_305"]
+theorem = "TargetSums.prime_853_differ_213_298_by_site_305"
+proposal = "539b5420-cb3a-4c97-b143-6add6ca8438a"
