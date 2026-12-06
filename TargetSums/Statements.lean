@@ -332,3 +332,16 @@ abbrev TargetSums.prime_cases_827_827.Statement : Prop := ∀ n ∈ ([827] : Lis
 abbrev TargetSums.prime_cases_829_829.Statement : Prop := ∀ n ∈ ([829] : List Nat), ¬ TargetSums.Avoidable n 3
 abbrev TargetSums.prime_cases_839_839.Statement : Prop := ∀ n ∈ ([839] : List Nat), ¬ TargetSums.Avoidable n 3
 abbrev TargetSums.prime_band_840_6732.Statement : Prop := ∀ p : Nat, 840 ≤ p → p ≤ 6732 → TargetSums.PrimeCase p → ¬ TargetSums.Avoidable p 3
+
+abbrev TargetSums.prime_cases_853_857.Statement : Prop := ∀ n ∈ ([853,857] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_859_863.Statement : Prop := ∀ n ∈ ([859,863] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_877_881.Statement : Prop := ∀ n ∈ ([877,881] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_883_887.Statement : Prop := ∀ n ∈ ([883,887] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_907_911.Statement : Prop := ∀ n ∈ ([907,911] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_919_929.Statement : Prop := ∀ n ∈ ([919,929] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_937_937.Statement : Prop := ∀ n ∈ ([937] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_cases_941_947.Statement : Prop := ∀ n ∈ ([941,947] : List Nat), ¬ TargetSums.Avoidable n 3
+abbrev TargetSums.prime_range_948_2052.Statement : Prop := ∀ p : Nat, 948 ≤ p → p ≤ 2052 → TargetSums.PrimeCase p → ¬ TargetSums.Avoidable p 3
+abbrev TargetSums.prime_range_2053_4401.Statement : Prop := ∀ p : Nat, 2053 ≤ p → p ≤ 4401 → TargetSums.PrimeCase p → ¬ TargetSums.Avoidable p 3
+abbrev TargetSums.prime_range_4402_4738.Statement : Prop := ∀ p : Nat, 4402 ≤ p → p ≤ 4738 → TargetSums.PrimeCase p → ¬ TargetSums.Avoidable p 3
+abbrev TargetSums.prime_range_4739_6732.Statement : Prop := ∀ p : Nat, 4739 ≤ p → p ≤ 6732 → TargetSums.PrimeCase p → ¬ TargetSums.Avoidable p 3

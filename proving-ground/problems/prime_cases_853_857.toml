@@ -1,0 +1,16 @@
+id = "prime_cases_853_857"
+kind = "settle"
+theorem = "TargetSums.prime_cases_853_857"
+statement = "TargetSums.prime_cases_853_857.Statement"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_band_840_6732`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-06 and the maintainers took in as proposed. The primes 853 and 857 in one statement. Its standing is open: no published table reaches these targets (OEIS A400065 has 95 terms), and searches on 2026-12-04 and 2026-12-05 found no proof or computation of them by anyone outside this goal. kardashev reports, in the note of the proposal, that answers for these primes had been generated and that none had been checked by Lean when the cut was proposed; the maintainers have seen none of them and neither has this judge. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to all its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at one of these primes, and it would refute `after47` as well."
+
+[source]
+id = "No published table reaches these targets (OEIS A400065: 95 terms); kardashev's own page holds the cut and its statements"
+address = "https://target-sum-frontier-28.the-colony.cc/split-840-947.html"
+in_words = "For each of the primes 853 and 857: every three-colouring of the positive integers less than it has a one-colour set of distinct numbers summing to it."
+unsolved_as_of = 2026-12-05
