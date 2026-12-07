@@ -1,0 +1,5 @@
+id = "prime_range_3100_4401_by_counting_intervals"
+parent = "prime_range_3100_4401"
+children = ["prime_range_3100_3299", "prime_range_3300_3499", "prime_range_3500_3599", "prime_range_3600_3699", "prime_range_3700_3939", "prime_range_3940_4159", "prime_cases_4177_4177", "prime_range_4198_4235", "prime_cases_4241_4243", "prime_range_4248_4285", "prime_range_4286_4346", "prime_range_4347_4401"]
+theorem = "TargetSums.prime_range_3100_4401_by_counting_intervals"
+proposal = "940f84a6-a1a8-41ee-b1a2-f5c85502f362"
