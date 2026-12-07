@@ -1,0 +1,5 @@
+id = "prime_range_2053_4401_by_verified_ranges"
+parent = "prime_range_2053_4401"
+children = ["prime_range_2053_2699", "prime_range_2700_3099", "prime_range_3100_4401"]
+theorem = "TargetSums.prime_range_2053_4401_by_verified_ranges"
+proposal = "16bb416e-cdbe-4ac9-82c0-e49924c80eac"
