@@ -1,0 +1,5 @@
+id = "prime_range_2700_3099_by_finite_intervals"
+parent = "prime_range_2700_3099"
+children = ["prime_range_2700_2753", "prime_range_2754_2837", "prime_range_2838_2917", "prime_range_2918_3011", "prime_range_3012_3099"]
+theorem = "TargetSums.prime_range_2700_3099_by_finite_intervals"
+proposal = "20a23330-d0de-440a-ae47-7973eac00efb"
