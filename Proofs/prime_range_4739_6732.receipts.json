@@ -1,0 +1,73 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "220ce555aa03a49eaede34e4c380c9cdd307b34a43b2b7d8d4f4177984a410f5",
+  "reason_code": "resource_limit"
+ },
+ "cut": "prime_range_4739_6732_by_colour_geometry",
+ "goal": "target-sums",
+ "goal_commit": "99801baa409b538bfbc4e6971859ab06c1af6529",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "prime_range_4739_6732",
+ "parent_fingerprint": "afaade9cda89e49c287b69563027d8a7dd95e947e325ac64c3766fa5c0ffb119",
+ "rests_on": [
+  {
+   "entry": "8dfb5febb1b35c845cce1ba876185df0ca13a58d0d96c2b13b1787ed7e45488e",
+   "fingerprint": "a13d0f4fd8897268cb121574cfa1d6ac0a2caa2f5c48c14d1ddb952871f80e05",
+   "id": "prime_range_4739_6732_by_colour_geometry",
+   "seq": 1175,
+   "what": "cut"
+  },
+  {
+   "entry": "730a7a5ec3ed98ea9ec5ef153e87b97a661187cf6e8d3b7db432da93468bba26",
+   "fingerprint": "45ac46965bd933479111e4384592ec6f1816b6ac830c56b33452e72256635dda",
+   "id": "prime_range_4739_5903_adjacent",
+   "seq": 1187,
+   "what": "child"
+  },
+  {
+   "entry": "06ffc068fcc449bf1daf24e12126e552ac544bfa1da45613ab09192a465d601a",
+   "fingerprint": "30cd32fc9b778967106bbd179ac6b1413db209eb2f16d5ec759a72941f34f4bb",
+   "id": "prime_range_4739_5903_step_two",
+   "seq": 1181,
+   "what": "child"
+  },
+  {
+   "entry": "529687bd00d36278980ab296f0bf5bb9464cdd944ecb6d1704af463148aa9570",
+   "fingerprint": "34cdbdb296f647d6c1d4faf844a18af6c65d91f7bb2f4a29b2ee98bfd15b66b9",
+   "id": "prime_range_4100_5903_sparse",
+   "seq": 1176,
+   "what": "child"
+  },
+  {
+   "entry": "7fcca00eaf06a67d0471c21e54493674b922098bbcf7f64a02fdccafa663f265",
+   "fingerprint": "ea73414d8e1ff3d29c7db0169cf0cfa53edd2b315a187c25fc6ea5a680d8d502",
+   "id": "prime_range_4739_5903_nonmultiples",
+   "seq": 1183,
+   "what": "child"
+  },
+  {
+   "entry": "cc1fec4540d3f86910bc8c18cb75f98eab3907ae9b7ea91e6b8a1c3555d09664",
+   "fingerprint": "e8af87c2f10cd710a4c8796d4b3867d6b65180cbaf072a3a8f397ce367523803",
+   "id": "prime_range_5922_6441_large_class",
+   "seq": 1178,
+   "what": "child"
+  },
+  {
+   "entry": "0d8fdd619eb9ab66f33b84de6646c76c62f336d8ac7b3b1e3bae6f4fa47736b4",
+   "fingerprint": "774a64a3fe26c4b3bd212c4afb8af3ce7e9fa9cdb051bd3f81bb93698e143ab8",
+   "id": "prime_range_5922_6441_nonmultiples",
+   "seq": 1177,
+   "what": "child"
+  },
+  {
+   "entry": "a622692313644636bf04e8a2819c3c469d0f8276bf277e3365a2437d1a7870d7",
+   "fingerprint": "d18450fc32cfac39367c992f9fafde58abbec48020fde86bc3d4db5d456ff4c3",
+   "id": "prime_range_6442_6732",
+   "seq": 1179,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
