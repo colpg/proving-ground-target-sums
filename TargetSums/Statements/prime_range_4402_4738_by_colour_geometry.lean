@@ -1,0 +1,5 @@
+import TargetSums.Statements
+
+abbrev TargetSums.prime_range_4402_4738_adjacent.Statement : Prop := ∀ (n : Nat), 4402 ≤ n → n ≤ 4738 → ∀ (c : Nat → Fin 3) (k : Fin 3) (xs : List Nat), xs.Nodup → 120 ≤ xs.length → (∀ v ∈ xs, 12 ≤ v ∧ v < 372 ∧ c v = k) → (∃ a b : Nat, [a, a + 1, b, b + 1].Nodup ∧ [a, a + 1, b, b + 1] ⊆ xs) → TargetSums.Represented n c
+abbrev TargetSums.prime_range_4402_4738_step_two.Statement : Prop := ∀ (n : Nat), 4402 ≤ n → n ≤ 4738 → ∀ (c : Nat → Fin 3) (k : Fin 3) (xs : List Nat), xs.Nodup → 120 ≤ xs.length → (∀ v ∈ xs, 12 ≤ v ∧ v < 372 ∧ c v = k) → ¬(∃ a b : Nat, [a, a + 1, b, b + 1].Nodup ∧ [a, a + 1, b, b + 1] ⊆ xs) → (∃ a b : Nat, [a, a + 2, b, b + 2].Nodup ∧ [a, a + 2, b, b + 2] ⊆ xs) → TargetSums.Represented n c
+abbrev TargetSums.prime_range_4402_4738_nonmultiples.Statement : Prop := ∀ (n : Nat), 4402 ≤ n → n ≤ 4738 → ∀ (c : Nat → Fin 3) (k : Fin 3) (xs : List Nat), xs.Nodup → 119 ≤ xs.length → (∀ v ∈ xs, 12 ≤ v ∧ v < 372 ∧ c v = k) → (∀ v ∈ xs, v % 3 ≠ 0) → TargetSums.Represented n c

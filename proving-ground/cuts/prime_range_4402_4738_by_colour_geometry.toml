@@ -1,0 +1,5 @@
+id = "prime_range_4402_4738_by_colour_geometry"
+parent = "prime_range_4402_4738"
+children = ["prime_range_4402_4738_adjacent", "prime_range_4402_4738_step_two", "prime_range_4402_4738_nonmultiples"]
+theorem = "TargetSums.prime_range_4402_4738_by_colour_geometry"
+proposal = "46db79cb-4be4-451d-9b95-7dc7c2ede64d"
