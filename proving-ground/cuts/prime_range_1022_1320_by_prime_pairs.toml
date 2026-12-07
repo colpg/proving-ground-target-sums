@@ -1,0 +1,5 @@
+id = "prime_range_1022_1320_by_prime_pairs"
+parent = "prime_range_1022_1320"
+children = ["prime_cases_1031_1033", "prime_cases_1039_1049", "prime_cases_1051_1061", "prime_cases_1063_1069", "prime_cases_1087_1091", "prime_cases_1093_1097", "prime_cases_1103_1109", "prime_cases_1117_1123", "prime_cases_1129_1151", "prime_cases_1153_1163", "prime_cases_1171_1181", "prime_range_1182_1320"]
+theorem = "TargetSums.prime_range_1022_1320_by_prime_pairs"
+proposal = "8298c13e-ddb9-4fbe-a569-e44e40b81d86"
