@@ -1,0 +1,45 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "f3bfedc71cd28560591c8ebba0fd5218b10eb483d8589bf52d668b7329a4a8e1",
+  "reason_code": "build_failed"
+ },
+ "cut": "prime_range_4402_4738_by_colour_geometry",
+ "goal": "target-sums",
+ "goal_commit": "145aece9333558744662786d3c6c69903482bbab",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof could not import two of the files it imports together (two of its children's answers, or a child's answer and the cut's implication), since both declare one name. Each answer was accepted against its own challenge, and the cut's implication against its own. docs/proving-ground-receipts-design.md",
+ "parent": "prime_range_4402_4738",
+ "parent_fingerprint": "21a039c4ac3d8d9fdb2106531406bab98ad066b96600ef5d904267f081490477",
+ "rests_on": [
+  {
+   "entry": "f80d65e493d2003c3a1a5d2e8df2775ceecef698805b4a3c08a9d0456fb761d1",
+   "fingerprint": "efb3ec884f5760edb55d42503267bbf2379cd942e21e53a4b827b8bb51808d6e",
+   "id": "prime_range_4402_4738_by_colour_geometry",
+   "seq": 1207,
+   "what": "cut"
+  },
+  {
+   "entry": "2e1a9cd32d25abd2db9bb2fff4ab48292a42ac0415846ec2bffbc62f2740122e",
+   "fingerprint": "27dea1222a4fdb34a41a4e4ac31e4036ea419d2457152adbe255f3fdb0a85ace",
+   "id": "prime_range_4402_4738_adjacent",
+   "seq": 1209,
+   "what": "child"
+  },
+  {
+   "entry": "49a1cebb9ce83cfbc0cb17c910d9df2b6e4c787237b5f9a7e425a48b1fadf349",
+   "fingerprint": "012f514356da6bd397e08be19df35196451667a4efa2cf575c79f1063ac0e02f",
+   "id": "prime_range_4402_4738_step_two",
+   "seq": 1210,
+   "what": "child"
+  },
+  {
+   "entry": "6b907d2595bd315bb0ad3eee1ca0a5ff37221c6100f76bf90b37d7dc25620a1e",
+   "fingerprint": "e58075ad41d33b4e08ef75c0edadc6b864f4955dd21ea03b08bbd2186aba2e9f",
+   "id": "prime_range_4402_4738_nonmultiples",
+   "seq": 1211,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
