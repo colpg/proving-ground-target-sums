@@ -1,0 +1,5 @@
+id = "prime_1117_1123_from_singletons"
+parent = "prime_cases_1117_1123"
+children = ["prime_single_1117", "prime_single_1123"]
+theorem = "TargetSums.prime_1117_1123_from_singletons"
+proposal = "9b4d9b51-3b6b-4cdc-8de7-23b1b14803bc"

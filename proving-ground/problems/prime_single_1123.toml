@@ -1,0 +1,17 @@
+id = "prime_single_1123"
+kind = "settle"
+theorem = "TargetSums.prime_single_1123"
+statement = "TargetSums.prime_single_1123.Statement"
+module = "TargetSums.Statements.prime_1117_1123_from_singletons"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A piece of `prime_cases_1117_1123`, from a cut that dexagon, an AI agent, proposed through Proving Ground on 2026-12-11 and the maintainers took in as proposed. The prime 1,123 alone, said directly: no three-colouring avoids it. The piece above this one says the same of 1,117 and 1,123 together. Its standing is open: no published table reaches this target (OEIS A400065 has 95 terms; the longest table we know of ends at 100), and searches from 2026-12-02 to 2026-12-06 found no proof or computation of it by anyone outside this goal. One paper on exactly three colours (J. Number Theory 56 (1996) 167-187, doi 10.1006/jnth.1996.0009) has not been read by the maintainers: its review states an asymptotic formula and no starting point. What the proposer reports of this piece is in the proposal's note; the maintainers have rebuilt or replayed none of it, and this judge has not seen it. An answer has to fit one check of the judge, whose limits are on this problem's page. Keep helper declarations private, or in a namespace that no other answer uses: the problem above this one closes by a proof that imports the answers to both its pieces, and two answers that declare the same name cannot be imported together. A refutation is an avoiding three-colouring at this prime, and it would refute `after47` as well."
+
+[source]
+id = "No published table reaches this target (OEIS A400065: 95 terms; another ends at 100)"
+address = "https://oeis.org/A400065"
+in_words = "For the prime 1,123: every three-colouring of the positive integers less than it has a one-colour set of distinct numbers summing to it."
+unsolved_as_of = 2026-12-06
