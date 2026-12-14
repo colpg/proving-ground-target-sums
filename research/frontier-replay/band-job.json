@@ -1,0 +1,1 @@
+{"challenge_module": "Problems.band_48_55", "solution_module": "Proofs.band_48_55", "theorem_names": ["TargetSums.band_48_55"], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}
